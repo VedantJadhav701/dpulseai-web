@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { X, ArrowRight } from "lucide-react";
 
@@ -28,7 +29,7 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { num: "01", label: "Physical AI", href: "/physical-ai", desc: "Hardware-agnostic cognitive brain & edge runtime" },
+    { num: "01", label: "Physical AI", href: "/physical-ai", desc: "Complete robots, robotics brain & edge runtime" },
     { num: "02", label: "Agriculture", href: "/agriculture", desc: "Canopy perception & 70%+ farm labor reduction" },
     { num: "03", label: "Enterprise AI", href: "/enterprise-ai", desc: "Sovereign on-device SLMs & industrial automation" },
     { num: "04", label: "The Engine", href: "/engine", desc: "Multimodal validation, processing & labelling platform" },
@@ -53,9 +54,8 @@ export default function Navbar() {
           </svg>
 
           {/* Logo */}
-          <Link href="/" className="flex items-center text-sm sm:text-base tracking-tight font-sans font-medium text-[#111]">
-            <span>dpulse</span>
-            <span className="text-[#ed6538] font-normal">(ai)</span>
+          <Link href="/" className="flex items-center" aria-label="DPULSE AI home">
+            <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} priority className="h-6 sm:h-7 w-auto" />
           </Link>
 
           {/* Divider */}
@@ -93,9 +93,8 @@ export default function Navbar() {
             
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-6 border-b border-black/[0.06]">
-              <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center text-xl font-medium tracking-tight text-[#111]">
-                <span>dpulse</span>
-                <span className="text-[#ed6538] font-normal">(ai)</span>
+              <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center" aria-label="DPULSE AI home">
+                <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} className="h-9 w-auto" />
               </Link>
               <button
                 onClick={() => setIsOpen(false)}

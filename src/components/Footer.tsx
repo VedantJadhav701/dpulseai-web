@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -175,8 +176,8 @@ export function Footer() {
             </div>
 
             {/* Giant Translucent dpulse(ai) logo watermark */}
-            <div className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#141312]/80 opacity-90 select-none">
-              dpulse<span className="text-[#ed6538] font-normal">(ai)</span>
+            <div className="opacity-90 select-none">
+              <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} className="h-14 sm:h-20 md:h-24 w-auto" />
             </div>
           </div>
 
