@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { media } from "@/content/media";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -23,8 +24,8 @@ export default function Hero() {
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <video
             ref={videoRef}
-            src="https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/video/hero-web.webm"
-            poster="https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/images/hero-web-frame.jpg"
+            src={media.hero.video}
+            poster={media.hero.poster}
             autoPlay
             loop
             muted

@@ -34,7 +34,7 @@ export const researchArticles: ResearchArticle[] = [
   author={DPULSE AI Research Group},
   journal={DPULSE AI Technical Notes},
   year={2026},
-  url={https://dpulseai.com/research/skill-routed-vlas-two-ways-to-build-robot-skills}
+  url={https://dpulsai.com/research/skill-routed-vlas-two-ways-to-build-robot-skills}
 }`,
     content: `
 1. The Core Tension: Generalist Backbones vs. Specialist Execution

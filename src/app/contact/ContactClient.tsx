@@ -5,15 +5,49 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Mail, MapPin, Clock } from "lucide-react";
 
-export default function ContactClient() {
-  const [formState, setFormState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+const CONTACT_EMAIL = "info@dpulsai.com";
 
-  const handleSubmit = (e: React.FormEvent) => {
+export default function ContactClient() {
+  const [formState, setFormState] = useState<'idle' | 'loading' | 'success' | 'mailto' | 'error'>('idle');
+
+  // Messages are delivered through Formspree when NEXT_PUBLIC_FORMSPREE_ID is set
+  // (create a free form at formspree.io, then add the ID as an env variable on the host).
+  // Without it, the visitor's email app opens with the message pre-filled, so no enquiry is lost.
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+
+    if (!formspreeId) {
+      const name = `${data.get("firstName") ?? ""} ${data.get("lastName") ?? ""}`.trim();
+      const body = [
+        `Name: ${name}`,
+        `Email: ${data.get("email") ?? ""}`,
+        `Phone: ${data.get("phone") ?? ""}`,
+        `Company: ${data.get("company") ?? ""}`,
+        "",
+        `${data.get("message") ?? ""}`,
+      ].join("\n");
+      const subject = `Website enquiry: ${data.get("subject") ?? "General"} (${name})`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setFormState('mailto');
+      return;
+    }
+
     setFormState('loading');
-    setTimeout(() => {
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      form.reset();
       setFormState('success');
-    }, 1500);
+    } catch {
+      setFormState('error');
+    }
   };
 
   return (
@@ -30,13 +64,17 @@ export default function ContactClient() {
               Let&apos;s Build Something Powerful Together.
             </h1>
 
-            {formState === 'success' ? (
+            {formState === 'success' || formState === 'mailto' ? (
               <div className="bg-white p-12 rounded-xl border border-gold/30 shadow-sm text-center">
                 <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
-                <h3 className="font-serif text-[32px] text-text-black mb-4">Message Sent</h3>
-                <p className="font-sans text-text-mid text-[16px] mb-8">Thank you for contacting Dpulseai. We will review your inquiry and respond within 24 hours.</p>
+                <h3 className="font-serif text-[32px] text-text-black mb-4">{formState === 'success' ? 'Message Sent' : 'Almost Done'}</h3>
+                <p className="font-sans text-text-mid text-[16px] mb-8">
+                  {formState === 'success'
+                    ? 'Thank you for contacting DPULSE AI. We will review your inquiry and respond within 24 hours.'
+                    : <>Your email app has opened with your message ready — just press send. If it didn&apos;t open, email us at <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold font-bold hover:underline">{CONTACT_EMAIL}</a>.</>}
+                </p>
                 <button onClick={() => setFormState('idle')} className="text-gold font-bold hover:underline font-sans">Send another message</button>
               </div>
             ) : (
@@ -44,33 +82,33 @@ export default function ContactClient() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">First Name *</label>
-                    <input required type="text" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input required type="text" name="firstName" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Last Name *</label>
-                    <input required type="text" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input required type="text" name="lastName" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Email Address *</label>
-                    <input required type="email" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input required type="email" name="email" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Phone Number</label>
-                    <input type="tel" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input type="tel" name="phone" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Company</label>
-                    <input type="text" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input type="text" name="company" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Subject *</label>
-                    <select required className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans bg-white">
+                    <select required name="subject" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans bg-white">
                       <option value="">Select a topic...</option>
                       <option value="general">General Enterprise Inquiry</option>
                       <option value="robotics-brain">Robotics Brain (VLM & VLA Development)</option>
@@ -87,9 +125,12 @@ export default function ContactClient() {
 
                 <div>
                   <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Message *</label>
-                  <textarea required rows={6} minLength={20} className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans resize-none" placeholder="How can we help you?"></textarea>
+                  <textarea required name="message" rows={6} minLength={20} className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans resize-none" placeholder="How can we help you?"></textarea>
                 </div>
 
+                {formState === 'error' && (
+                  <p className="font-sans text-[14px] text-red-600">Sorry, your message could not be sent. Please try again or email us at <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>.</p>
+                )}
                 <button type="submit" disabled={formState === 'loading'} className="w-full bg-gold text-white font-rajdhani font-bold tracking-widest uppercase py-4 rounded hover:bg-gold-light transition-colors flex justify-center items-center mt-4">
                   {formState === 'loading' ? (
                     <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
@@ -111,8 +152,8 @@ export default function ContactClient() {
                   </div>
                   <div>
                     <div className="font-sans font-bold text-[13px] text-text-muted uppercase tracking-wider mb-1">Email</div>
-                    <a href="mailto:info@dpulseai.com" className="font-sans text-[16px] text-text-black hover:text-gold transition-colors font-medium block">info@dpulseai.com</a>
-                    <a href="mailto:support@dpulseai.com" className="font-sans text-[14px] text-text-mid hover:text-gold transition-colors">support@dpulseai.com</a>
+                    <a href="mailto:info@dpulsai.com" className="font-sans text-[16px] text-text-black hover:text-gold transition-colors font-medium block">info@dpulsai.com</a>
+                    <a href="mailto:support@dpulsai.com" className="font-sans text-[14px] text-text-mid hover:text-gold transition-colors">support@dpulsai.com</a>
                   </div>
                 </div>
 

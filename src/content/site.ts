@@ -3,13 +3,13 @@ export const siteConfig = {
   legalName: "DPULSE AI PRIVATE LIMITED",
   tagline: "Full-stack physical AI robots for the real world.",
   positioning: "We build the robots and the minds inside them. Full-stack physical AI robots, and custom AI models for organizations.",
-  url: "https://dpulseai.com",
+  url: "https://dpulsai.com",
   liveDomain: "https://dpulsai.com",
   email: {
-    general: "info@dpulseai.com",
-    support: "support@dpulseai.com",
-    research: "info@dpulseai.com", // [TODO: owner confirm dedicated research email]
-    partnerships: "info@dpulseai.com",
+    general: "info@dpulsai.com",
+    support: "support@dpulsai.com",
+    research: "info@dpulsai.com", // [TODO: owner confirm dedicated research email]
+    partnerships: "info@dpulsai.com",
   },
   phone: "+91 91 75 79 0779",
   phoneFormatted: "+91 91 75 79 0779",

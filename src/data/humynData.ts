@@ -1,3 +1,5 @@
+import { media } from "@/content/media";
+
 export interface SignalPrimitive {
   code: string;
   category: string;
@@ -150,8 +152,8 @@ export const trainingEnvironments: TrainingEnvironment[] = [
     category: "High-Tolerance Assembly",
     tagline: "Sub-millimeter assembly tolerances under high cycle frequency",
     description: "Training dual-arm robots to handle wire harnesses, micro-screws, and structural metal components in active industrial plants.",
-    videoUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/video/env-manufacturing.webm",
-    posterUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/images/env-manufacturing-poster.jpg",
+    videoUrl: media.environments.manufacturing.video,
+    posterUrl: media.environments.manufacturing.poster,
     metrics: [
       { label: "Positional Tolerance", value: "±0.25mm" },
       { label: "Cycle Rate", value: "1.8s / unit" },
@@ -164,8 +166,8 @@ export const trainingEnvironments: TrainingEnvironment[] = [
     category: "Delicate Component Soldering",
     tagline: "Micro-manipulation of fragile flex cables, chips, and optical sensors",
     description: "Multi-camera egocentric demonstration datasets capturing high-dexterity finger movement for consumer hardware assembly.",
-    videoUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/video/env-electronics.webm",
-    posterUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/images/env-electronics-poster.jpg",
+    videoUrl: media.environments.electronics.video,
+    posterUrl: media.environments.electronics.poster,
     metrics: [
       { label: "Force Sensitivity", value: "< 0.4 N" },
       { label: "Part Scale", value: "0402 SMD" },
@@ -178,8 +180,8 @@ export const trainingEnvironments: TrainingEnvironment[] = [
     category: "High-Velocity Fulfillment",
     tagline: "Autonomous bin picking, de-palletizing, and mixed-parcel singulation",
     description: "Physical AI models handling varied deformable packaging, varying textures, and high-velocity conveyor handoffs.",
-    videoUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/video/env-logistics.webm",
-    posterUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/images/env-logistics-poster.jpg",
+    videoUrl: media.environments.logistics.video,
+    posterUrl: media.environments.logistics.poster,
     metrics: [
       { label: "Picks Per Hour", value: "850+ PPH" },
       { label: "Payload Limit", value: "25.0 kg" },
@@ -192,8 +194,8 @@ export const trainingEnvironments: TrainingEnvironment[] = [
     category: "Unstructured Replenishment",
     tagline: "Navigating crowded customer aisles and precise shelf replenishment",
     description: "Training mobile manipulators to orient bottles, recognize barcode angles, and respect human proximity boundaries.",
-    videoUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/video/env-retail.webm",
-    posterUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/images/env-retail-poster.jpg",
+    videoUrl: media.environments.retail.video,
+    posterUrl: media.environments.retail.poster,
     metrics: [
       { label: "Object Diversity", value: "12,000+ SKUs" },
       { label: "Safe Clearance", value: "0.5m buffer" },
@@ -206,8 +208,8 @@ export const trainingEnvironments: TrainingEnvironment[] = [
     category: "Human-Centric Service",
     tagline: "Safe collaborative interaction in shared dining and kitchen spaces",
     description: "Dexterous manipulation of glassware, hot liquids, and cutlery with compliant force-feedback control.",
-    videoUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/video/env-hospitality.webm",
-    posterUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/images/env-hospitality-poster.jpg",
+    videoUrl: media.environments.hospitality.video,
+    posterUrl: media.environments.hospitality.poster,
     metrics: [
       { label: "Spill Rate", value: "0.00%" },
       { label: "Tactile Response", value: "< 8 ms" },
@@ -220,8 +222,8 @@ export const trainingEnvironments: TrainingEnvironment[] = [
     category: "Autonomous Canopy Perception",
     tagline: "Alleviating farm labor shortages with non-destructive harvesting",
     description: "Pioneering field robotics software reducing manual labor by 70%+. Real-time optical fruit maturity grading and laser weed micro-targeting.",
-    videoUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/video/env-agriculture.webm",
-    posterUrl: "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home/images/env-agriculture-poster.jpg",
+    videoUrl: media.environments.agriculture.video,
+    posterUrl: media.environments.agriculture.poster,
     metrics: [
       { label: "Labor Reduction", value: "70%+" },
       { label: "Chemical Savings", value: "85%" },

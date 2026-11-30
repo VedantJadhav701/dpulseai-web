@@ -15,6 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dpulsai.com"),
   title: "DPULSE AI · Physical AI Robots, Built End to End",
   description: "DPULSE AI is a physical AI startup building complete robots — hardware, robotics brain, and on-device AI — for agriculture, industry, and the enterprise.",
   keywords: ["Physical AI", "Robotics Brain", "VLA", "VLM", "Dpulse AI", "Autonomous Agriculture", "Signal Primitives"],

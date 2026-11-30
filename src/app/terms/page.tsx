@@ -22,7 +22,7 @@ export default function TermsPage() {
 
       <section className="py-24 px-6 md:px-24 bg-cream">
         <div className="max-w-4xl mx-auto prose prose-gray">
-          <div className="section-label mb-12">OPERATIONAL GOVERNANCE [TODO: LEGAL REVIEW]</div>
+          <div className="section-label mb-12">OPERATIONAL GOVERNANCE</div>
           <p className="font-sans text-text-mid text-[17px] leading-relaxed mb-8">
             These Terms of Service govern your access to and use of software platforms, runtime libraries, models, and technical services provided by <strong>DPULSE AI PRIVATE LIMITED</strong> ("DPULSE AI", "we", "our").
           </p>
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
           <h2 className="font-serif text-[32px] text-text-black mt-12 mb-6">4. Contact & Inquiries</h2>
           <p className="font-sans text-text-mid text-[16px] leading-relaxed">
-            For contractual inquiries, legal notices, or enterprise master service agreements, contact our legal counsel at <a href="mailto:info@dpulseai.com" className="text-gold font-bold hover:underline">info@dpulseai.com</a> or mail our registered headquarters:
+            For contractual inquiries, legal notices, or enterprise master service agreements, contact our legal counsel at <a href="mailto:info@dpulsai.com" className="text-gold font-bold hover:underline">info@dpulsai.com</a> or mail our registered headquarters:
             <br /><br />
             <strong>DPULSE AI PRIVATE LIMITED</strong><br />
             Shubham Apt., Flat No. 6B, Sr. No. 23, Baner Gaon, Haveli, Pune - 411045, Maharashtra, India.

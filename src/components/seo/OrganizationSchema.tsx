@@ -4,8 +4,8 @@ export default function OrganizationSchema() {
     "@type": "Corporation",
     "name": "Dpulseai",
     "alternateName": "DPULSE AI PRIVATE LIMITED",
-    "url": "https://dpulseai.com",
-    "logo": "https://dpulseai.com/DPULSE%20AI%20WHITE@2x.png",
+    "url": "https://dpulsai.com",
+    "logo": "https://dpulsai.com/DPULSE%20AI%20WHITE@2x.png",
     "sameAs": [
       "https://www.linkedin.com/company/dpulseai",
       "https://twitter.com/dpulseai"
@@ -23,7 +23,7 @@ export default function OrganizationSchema() {
       "@type": "ContactPoint",
       "telephone": "+91 91 75 79 0779",
       "contactType": "customer service",
-      "email": "info@dpulseai.com",
+      "email": "info@dpulsai.com",
       "areaServed": "Global",
       "availableLanguage": "English"
     }
