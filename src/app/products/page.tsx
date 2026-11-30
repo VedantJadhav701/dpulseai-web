@@ -17,12 +17,12 @@ export default function ProductsPage() {
       <main>
         <PageHero
           label="Products"
-          headline={<>Everything we build, <span className="font-accent italic font-normal text-[#9cc2ff]">in one place.</span></>}
+          headline={<>Everything we build, <span className="font-accent italic font-normal text-[#1f4fd1]">in one place.</span></>}
         />
 
         {/* Jump links */}
         <nav className="relative -mt-8 z-20">
-          <ul className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap gap-2">
+          <ul className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap justify-center gap-2">
             {pillars.map((p) => (
               <li key={p.id}>
                 <a href={`#${p.id}`} className="btn btn-outline !py-3 !text-sm">

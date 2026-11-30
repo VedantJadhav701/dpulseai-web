@@ -61,40 +61,36 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={root} className="relative min-h-[100svh] w-full overflow-hidden bg-[#050d24] text-white noise">
-      {/* Background glow */}
-      <div aria-hidden className="absolute inset-0">
-        <div className="absolute top-[10%] right-[-5%] w-[60vw] h-[60vw] max-w-[1000px] max-h-[1000px] rounded-full bg-[radial-gradient(circle,rgba(63,111,224,0.30),transparent_62%)]" />
-        <div className="absolute bottom-[-30%] left-[-15%] w-[60vw] h-[60vw] rounded-full bg-[radial-gradient(circle,rgba(110,168,255,0.12),transparent_65%)]" />
-        <div className="absolute inset-0 dot-grid-dark opacity-60 [mask-image:radial-gradient(ellipse_at_30%_40%,black_20%,transparent_70%)]" />
-      </div>
+    <section ref={root} className="relative min-h-[100svh] w-full overflow-hidden hero-wash noise noise-light text-[#071330]">
+      {/* Faint dot grid near the bottom, fading out */}
+      <div aria-hidden className="absolute inset-0 dot-grid-light opacity-70 [mask-image:linear-gradient(to_bottom,transparent_45%,black_80%,transparent)]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 min-h-[100svh] grid lg:grid-cols-[1fr_1.15fr] items-center gap-4 pt-28 pb-10 lg:py-0">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 min-h-[100svh] grid lg:grid-cols-[1fr_1.15fr] items-center gap-4 pt-32 pb-10 lg:pt-36 lg:pb-16">
         <div data-hero-text>
           <span
             data-hero-chip
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-4 py-1.5 text-xs sm:text-sm text-white/80"
+            className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/70 backdrop-blur-md px-4 py-1.5 text-xs sm:text-sm text-[#1f3a8a] shadow-[0_4px_14px_rgba(16,16,64,0.12)]"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6ea8ff] shadow-[0_0_10px_#6ea8ff]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1f4fd1] shadow-[0_0_8px_#4c7dff]" />
             Physical AI · AI Solutions · Government
           </span>
 
           <h1 className="mt-7 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[68px] xl:text-[76px] font-medium tracking-[-0.035em]">
             <Words text="We build the robots," />
             <br />
-            <Words text="and the minds" className="font-accent italic font-normal text-[#9cc2ff] tracking-[-0.01em]" />
+            <Words text="and the minds" className="font-accent italic font-normal text-[#1f4fd1] tracking-[-0.01em]" />
             <Words text="inside them." />
           </h1>
 
-          <p data-hero-fade className="mt-7 max-w-md text-base sm:text-lg text-white/65 leading-relaxed">
+          <p data-hero-fade className="mt-7 max-w-md text-base sm:text-lg text-[#3d4a66] leading-relaxed">
             Robot arms for factories, autonomous rovers for farms, and the AI that drives them — built in India.
           </p>
 
           <div data-hero-fade className="mt-10 flex flex-wrap gap-3">
-            <Link href="/products" className="btn btn-light">
+            <Link href="/products" className="btn btn-dark">
               Explore products <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/contact" className="btn btn-glass">
+            <Link href="/contact" className="btn btn-outline">
               Contact us
             </Link>
           </div>
@@ -102,14 +98,14 @@ export default function Hero() {
 
         {/* 3D work-cell diorama */}
         <div data-hero-scene className="relative h-[44vh] sm:h-[56vh] lg:h-[84vh] -mx-4 sm:mx-0 lg:-ml-12 lg:-mr-28">
-          <div aria-hidden className="absolute inset-x-[10%] bottom-[12%] h-[30%] rounded-full bg-[radial-gradient(ellipse,rgba(110,168,255,0.28),transparent_70%)] blur-2xl" />
+          <div aria-hidden className="absolute inset-x-[10%] bottom-[12%] h-[30%] rounded-full bg-[radial-gradient(ellipse,rgba(7,19,48,0.22),transparent_70%)] blur-2xl" />
           <RoboticsScene progress={progress} className="relative w-full h-full" />
         </div>
       </div>
 
-      <div data-hero-fade className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex items-center gap-3 text-xs text-white/45 z-10">
-        <span className="relative w-5 h-8 rounded-full border border-white/25">
-          <span className="absolute left-1/2 top-1.5 -translate-x-1/2 w-1 h-1.5 rounded-full bg-white/70 animate-[scrollhint_1.8s_ease-in-out_infinite]" />
+      <div data-hero-fade className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex items-center gap-3 text-xs text-[#51607a] z-10">
+        <span className="relative w-5 h-8 rounded-full border border-[#071330]/25">
+          <span className="absolute left-1/2 top-1.5 -translate-x-1/2 w-1 h-1.5 rounded-full bg-[#071330]/60 animate-[scrollhint_1.8s_ease-in-out_infinite]" />
         </span>
         Scroll
       </div>

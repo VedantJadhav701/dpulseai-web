@@ -44,17 +44,17 @@ export default function Navbar() {
       }`}
     >
       <nav
-        className={`mx-auto max-w-5xl rounded-full border border-white/10 transition-[background-color,box-shadow] duration-500 backdrop-blur-xl ${
+        className={`mx-auto max-w-5xl rounded-full border border-white/80 transition-[background-color,box-shadow] duration-500 backdrop-blur-xl backdrop-saturate-150 ${
           hidden && !open
-            ? "bg-[#071330]/85 shadow-none"
+            ? "bg-white/80 shadow-none"
             : scrolled || open
-            ? "bg-[#071330]/85 shadow-[0_10px_40px_rgba(5,13,36,0.35)]"
-            : "bg-[#071330]/60"
+            ? "bg-white/85 shadow-[0_8px_30px_rgba(16,16,64,0.14),0_0_0_1px_rgba(7,19,48,0.06)]"
+            : "bg-white/60 shadow-[0_4px_16px_rgba(16,16,64,0.08)]"
         }`}
       >
         <div className="h-14 pl-5 pr-2 flex items-center justify-between">
           <Link href="/" className="flex items-center" aria-label="DPULSE AI home">
-            <Image src="/logo-white.png" alt="DPULSE AI" width={919} height={326} priority className="h-7 w-auto" />
+            <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} priority className="h-7 w-auto" />
           </Link>
 
           <ul className="hidden md:flex items-center gap-1">
@@ -63,7 +63,7 @@ export default function Navbar() {
                 <Link
                   href={l.href}
                   className={`px-4 py-2 rounded-full text-sm transition-colors ${
-                    isActive(l.href) ? "text-white bg-white/10" : "text-white/70 hover:text-white hover:bg-white/[0.06]"
+                    isActive(l.href) ? "text-[#071330] bg-[#071330]/[0.07]" : "text-[#071330]/70 hover:text-[#071330] hover:bg-[#071330]/[0.05]"
                   }`}
                 >
                   {l.label}
@@ -73,12 +73,12 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-1.5">
-            <Link href="/contact" className="hidden sm:inline-flex btn btn-light !py-2.5 !px-4 !text-sm">
+            <Link href="/contact" className="hidden sm:inline-flex btn btn-dark !py-2.5 !px-4 !text-sm">
               Contact us <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white/10"
+              className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-[#071330] hover:bg-[#071330]/[0.06]"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
@@ -89,9 +89,9 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="md:hidden mx-auto max-w-5xl mt-2 rounded-3xl border border-white/10 bg-[#071330]/95 backdrop-blur-xl p-3">
+        <div className="md:hidden mx-auto max-w-5xl mt-2 rounded-3xl border border-[#071330]/10 bg-white/95 backdrop-blur-xl p-3 shadow-[0_12px_40px_rgba(16,16,64,0.15)]">
           {[...links, { label: "Contact us", href: "/contact" }].map((l) => (
-            <Link key={l.href} href={l.href} className="block px-4 py-3 rounded-2xl text-white/85 hover:bg-white/5">
+            <Link key={l.href} href={l.href} className="block px-4 py-3 rounded-2xl text-[#071330] hover:bg-[#071330]/[0.05]">
               {l.label}
             </Link>
           ))}

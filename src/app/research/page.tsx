@@ -17,7 +17,7 @@ export default function ResearchPage() {
       <main>
         <PageHero
           label="Research"
-          headline={<>Published <span className="font-accent italic font-normal text-[#9cc2ff]">research.</span></>}
+          headline={<>Published <span className="font-accent italic font-normal text-[#1f4fd1]">research.</span></>}
           description="Preprints from our team, openly available on Zenodo."
         />
         <section className="py-16 sm:py-24">

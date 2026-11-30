@@ -21,7 +21,7 @@ export default function CompanyPage() {
       <main>
         <PageHero
           label="Company"
-          headline={<>An AI startup <span className="font-accent italic font-normal text-[#9cc2ff]">from India.</span></>}
+          headline={<>An AI startup <span className="font-accent italic font-normal text-[#1f4fd1]">from India.</span></>}
         />
 
         {/* About */}

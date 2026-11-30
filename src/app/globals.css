@@ -101,7 +101,36 @@
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.noise-light::after { opacity: 0.05; mix-blend-mode: multiply; }
+/* Dark grain for light backgrounds */
+.noise-light::after {
+  opacity: 0.07;
+  mix-blend-mode: normal;
+  /* fade the grain out at the bottom so light sections blend into white */
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.03 0 0 0 0 0.07 0 0 0 0 0.19 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
+ * Sarvam-style colour wash for light heroes: a deep royal-blue glow at the top
+ * melting into periwinkle at the sides and then into white.
+ */
+.hero-wash {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(60% 55% at 50% -8%, #1d3fc4 0%, #2f5be0 28%, rgba(76, 125, 255, 0.75) 48%, rgba(169, 196, 255, 0) 72%),
+    radial-gradient(45% 55% at -5% 35%, rgba(168, 190, 255, 0.85) 0%, rgba(199, 214, 255, 0.35) 45%, rgba(255, 255, 255, 0) 75%),
+    radial-gradient(45% 55% at 105% 35%, rgba(168, 190, 255, 0.85) 0%, rgba(199, 214, 255, 0.35) 45%, rgba(255, 255, 255, 0) 75%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, #ffffff 92%);
+}
+/* Softer version for inner-page banners */
+.hero-wash-soft {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(55% 70% at 50% -20%, #2f5be0 0%, rgba(76, 125, 255, 0.6) 40%, rgba(169, 196, 255, 0) 72%),
+    radial-gradient(40% 70% at -5% 30%, rgba(168, 190, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(40% 70% at 105% 30%, rgba(168, 190, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
+}
 
 .dot-grid-dark {
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1.2px);

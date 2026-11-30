@@ -9,24 +9,25 @@ interface PageHeroProps {
   overlay?: string;
 }
 
-/** Navy banner at the top of inner pages, with glow, dot grid and grain. */
+/** Light banner at the top of inner pages: soft blue wash fading to white, with grain. */
 const PageHero: React.FC<PageHeroProps> = ({ label, headline, description }) => (
-  <section className="noise relative overflow-hidden bg-[#050d24] text-white">
-    <div aria-hidden className="absolute -top-56 right-[-10%] w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(63,111,224,0.32),transparent_65%)]" />
-    <div aria-hidden className="absolute inset-0 dot-grid-dark opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)]" />
-    <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-40 pb-20 sm:pt-48 sm:pb-24">
+  <section className="relative overflow-hidden hero-wash-soft noise noise-light text-[#071330]">
+    <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-40 pb-16 sm:pt-48 sm:pb-20 text-center">
       <span
         data-reveal
-        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-4 py-1.5 text-sm text-white/80"
+        className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/70 backdrop-blur-md px-4 py-1.5 text-sm text-[#1f3a8a] shadow-[0_4px_14px_rgba(16,16,64,0.12)]"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-[#6ea8ff] shadow-[0_0_10px_#6ea8ff]" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#1f4fd1] shadow-[0_0_8px_#4c7dff]" />
         {label}
       </span>
-      <h1 data-reveal className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.04em] leading-[1.02] max-w-4xl">
+      <h1
+        data-reveal
+        className="mt-6 mx-auto text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.04em] leading-[1.02] max-w-4xl"
+      >
         {headline}
       </h1>
       {description && (
-        <p data-reveal className="mt-5 text-base sm:text-lg text-white/65 max-w-2xl">
+        <p data-reveal className="mt-5 mx-auto text-base sm:text-lg text-[#3d4a66] max-w-2xl">
           {description}
         </p>
       )}
