@@ -79,54 +79,54 @@ export default function ContactClient() {
                 <button onClick={() => setFormState('idle')} className="text-gold font-bold hover:underline font-sans">Send another message</button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="bg-white p-8 md:p-12 rounded-xl border border-gray-mid shadow-sm space-y-6">
+              <form onSubmit={handleSubmit} className="bg-white text-[#111] [color-scheme:light] p-8 md:p-12 rounded-xl border border-gray-mid shadow-sm space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">First Name *</label>
-                    <input required type="text" name="firstName" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input required type="text" name="firstName" className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Last Name *</label>
-                    <input required type="text" name="lastName" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input required type="text" name="lastName" className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Email Address *</label>
-                    <input required type="email" name="email" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input required type="email" name="email" className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Phone Number</label>
-                    <input type="tel" name="phone" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input type="tel" name="phone" className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Company</label>
-                    <input type="text" name="company" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
+                    <input type="text" name="company" className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans" />
                   </div>
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Subject *</label>
-                    <select required name="subject" className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans bg-white">
-                      <option value="">Select a topic...</option>
-                      <option value="general">General Enterprise Inquiry</option>
-                      <option value="robotics-brain">Robotics Brain (VLM & VLA Development)</option>
-                      <option value="agriculture-ai">Agriculture Physical AI & Field Robotics</option>
-                      <option value="healthcare-bot">Healthcare Bot</option>
-                      <option value="erms">ERMS (Retirement Management System)</option>
-                      <option value="e-estimate">E-Estimate System</option>
-                      <option value="custom-software">Custom AI Software Development</option>
-                      <option value="partnership">Strategic Partnership Opportunity</option>
-                      <option value="careers">Careers & Research Internship</option>
+                    <select required name="subject" className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans bg-white">
+                      <option className="bg-white text-[#111]" value="">Select a topic...</option>
+                      <option className="bg-white text-[#111]" value="general">General Enterprise Inquiry</option>
+                      <option className="bg-white text-[#111]" value="robotics-brain">Robotics Brain (VLM & VLA Development)</option>
+                      <option className="bg-white text-[#111]" value="agriculture-ai">Agriculture Physical AI & Field Robotics</option>
+                      <option className="bg-white text-[#111]" value="healthcare-bot">Healthcare Bot</option>
+                      <option className="bg-white text-[#111]" value="erms">ERMS (Retirement Management System)</option>
+                      <option className="bg-white text-[#111]" value="e-estimate">E-Estimate System</option>
+                      <option className="bg-white text-[#111]" value="custom-software">Custom AI Software Development</option>
+                      <option className="bg-white text-[#111]" value="partnership">Strategic Partnership Opportunity</option>
+                      <option className="bg-white text-[#111]" value="careers">Careers & Research Internship</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
                   <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Message *</label>
-                  <textarea required name="message" rows={6} minLength={20} className="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans resize-none" placeholder="How can we help you?"></textarea>
+                  <textarea required name="message" rows={6} minLength={20} className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans resize-none" placeholder="How can we help you?"></textarea>
                 </div>
 
                 {formState === 'error' && (
