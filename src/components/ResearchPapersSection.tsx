@@ -28,10 +28,10 @@ export function ResearchPapersSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-white border border-[#d8d6ce] text-[11px] font-mono text-gray-700 uppercase tracking-widest mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#ed6538]" />
+              <span className="w-2 h-2 rounded-full bg-[#4a7c12]" />
               RESEARCH &amp; ARXIV CITATIONS
             </div>
-            <h2 className="text-3xl sm:text-5xl font-light text-[#141312] tracking-tight leading-[1.12]">
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#0b0d0c] tracking-tight leading-[1.12]">
               Grounding Physical AI in peer-reviewed science.
             </h2>
           </div>
@@ -43,11 +43,11 @@ export function ResearchPapersSection() {
 
         {/* DPULSE Flagship Paper Hero Card */}
         {researchArticles[0] && (
-          <div className="mb-12 rounded-[24px] sm:rounded-[32px] bg-white p-6 sm:p-10 border border-[#e4e2dc] shadow-sm hover:border-[#ed6538]/50 transition-colors">
+          <div className="mb-12 rounded-[24px] sm:rounded-[32px] bg-white p-6 sm:p-10 border border-[#e4e2dc] shadow-sm hover:border-[#4a7c12]/50 transition-colors">
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
               <div className="max-w-2xl">
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="px-2.5 py-1 rounded bg-[#ed6538]/10 text-[#ed6538] text-[11px] font-mono font-medium tracking-wide uppercase">
+                  <span className="px-2.5 py-1 rounded bg-[#4a7c12]/10 text-[#4a7c12] text-[11px] font-mono font-medium tracking-wide uppercase">
                     DPULSE AI Flagship Paper
                   </span>
                   <span className="text-xs font-mono text-gray-400">
@@ -67,7 +67,7 @@ export function ResearchPapersSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-gray-100">
                   {researchArticles[0].results?.map((res, idx) => (
                     <div key={idx}>
-                      <div className="text-xl sm:text-2xl font-mono text-[#ed6538] font-light">
+                      <div className="text-xl sm:text-2xl font-mono text-[#4a7c12] font-light">
                         {res.value}
                       </div>
                       <div className="text-[11px] font-medium text-gray-800">
@@ -85,7 +85,7 @@ export function ResearchPapersSection() {
               <div className="flex flex-col gap-3 lg:items-end shrink-0 pt-2">
                 <Link
                   href={`/research/${researchArticles[0].slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ed6538] hover:bg-[#db552a] text-white text-xs font-medium tracking-wide transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4a7c12] hover:bg-[#db552a] text-white text-xs font-medium tracking-wide transition-colors shadow-2xs"
                 >
                   <span>Read Full Paper</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -93,7 +93,7 @@ export function ResearchPapersSection() {
 
                 <Link
                   href="/research/literature"
-                  className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-[#ed6538] font-mono transition-colors pt-2"
+                  className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-[#4a7c12] font-mono transition-colors pt-2"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>View All 6+ Citations</span>
@@ -125,12 +125,12 @@ export function ResearchPapersSection() {
           {filteredPapers.map((paper, idx) => (
             <div
               key={idx}
-              className="rounded-[20px] bg-white p-6 sm:p-8 border border-[#e4e2dc] hover:border-[#ed6538]/50 transition-colors flex flex-col justify-between shadow-2xs group"
+              className="rounded-[20px] bg-white p-6 sm:p-8 border border-[#e4e2dc] hover:border-[#4a7c12]/50 transition-colors flex flex-col justify-between shadow-2xs group"
             >
               <div>
                 {/* Top Row: arXiv ID & Year */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs text-[#ed6538] font-medium bg-[#ed6538]/8 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs text-[#4a7c12] font-medium bg-[#4a7c12]/8 px-2 py-0.5 rounded">
                     arXiv:{paper.arxivId}
                   </span>
                   <span className="font-mono text-xs text-gray-400">
@@ -139,7 +139,7 @@ export function ResearchPapersSection() {
                 </div>
 
                 {/* Paper Title */}
-                <h4 className="text-lg font-medium text-[#141312] tracking-tight leading-snug mb-3 group-hover:text-[#ed6538] transition-colors">
+                <h4 className="text-lg font-medium text-[#141312] tracking-tight leading-snug mb-3 group-hover:text-[#4a7c12] transition-colors">
                   {paper.title}
                 </h4>
 
@@ -150,7 +150,7 @@ export function ResearchPapersSection() {
 
                 {/* DPULSE Engineering Take */}
                 <div className="p-3.5 rounded-xl bg-[#faf9f6] border border-[#eceae6] text-xs font-sans text-gray-700 mb-4">
-                  <span className="font-mono text-[10px] text-[#ed6538] uppercase tracking-wider block font-semibold mb-1">
+                  <span className="font-mono text-[10px] text-[#4a7c12] uppercase tracking-wider block font-semibold mb-1">
                     DPULSE AI Architectural Take:
                   </span>
                   {paper.ourTake}
@@ -171,7 +171,7 @@ export function ResearchPapersSection() {
                   href={paper.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-mono text-gray-500 hover:text-[#ed6538] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-gray-500 hover:text-[#4a7c12] transition-colors"
                 >
                   <span>Read on arXiv</span>
                   <ExternalLink className="w-3 h-3" />

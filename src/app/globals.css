@@ -1,13 +1,22 @@
 @import "tailwindcss";
 
+/* Display font for headings (legacy .font-serif headings on inner pages use it too) */
+.font-display,
+.font-serif {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
 @layer base {
   :root {
     --background: #ffffff;
     --foreground: #141312;
     --paper: #faf9f6;
     --paper-card: #ffffff;
-    --brand-orange: #ed6538;
-    --hero-peach: #f79c78;
+    /* DPULSE brand: graphite + volt green */
+    --ink: #0b0d0c;
+    --graphite: #16191a;
+    --volt: #b8f25c;
+    --volt-ink: #4a7c12;
     --muted: #74726d;
     --border-subtle: #e6e4df;
     --border-strong: #d5d3cc;
@@ -36,13 +45,13 @@
   color: #5c5a54 !important;
 }
 .text-gold {
-  color: #ed6538 !important;
+  color: #4a7c12 !important;
 }
 .bg-gold {
-  background-color: #ed6538 !important;
+  background-color: #4a7c12 !important;
 }
 .border-gold {
-  border-color: #ed6538 !important;
+  border-color: #4a7c12 !important;
 }
 .border-border {
   border-color: #e8e6e1 !important;
@@ -122,7 +131,7 @@
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ed6538;
+  background: #4a7c12;
 }
 
 /* Schematic Engine - Fix SVG Rendering and Prevent Default Black Fills */
@@ -130,7 +139,7 @@
   --ink: #2b2825;
   --ink-2: rgba(43, 40, 37, 0.72);
   --rule: rgba(43, 40, 37, 0.18);
-  --signal: #ed6538;
+  --signal: #4a7c12;
   --soft: rgba(43, 40, 37, 0.08);
   --sheet: #eae8e3;
   --paper: #ffffff;

@@ -8,7 +8,6 @@ const staticRoutes = [
   "/physical-ai",
   "/agriculture",
   "/enterprise-ai",
-  "/engine",
   "/platform",
   "/platform/work-chips",
   "/projects",

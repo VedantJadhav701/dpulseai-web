@@ -1,31 +1,31 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import { SignalPrimitives } from "@/components/SignalPrimitives";
-import { WherePhysicalAiTrains } from "@/components/WherePhysicalAiTrains";
-import { TheEngine } from "@/components/TheEngine";
-import { FourSenses } from "@/components/FourSenses";
-import { Benchmarks } from "@/components/Benchmarks";
-import { FieldScale } from "@/components/FieldScale";
+import { Robots } from "@/components/home/Robots";
+import { BodyBrain } from "@/components/home/BodyBrain";
+import { Applications } from "@/components/home/Applications";
+import { HowWeBuild } from "@/components/home/HowWeBuild";
 import { ResearchPapersSection } from "@/components/ResearchPapersSection";
-import { TeamInvestors } from "@/components/TeamInvestors";
+import { EnterpriseBand } from "@/components/home/EnterpriseBand";
 import { CareersSection } from "@/components/CareersSection";
+import { CtaBand } from "@/components/home/CtaBand";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-[#141312] selection:bg-[#ed6538] selection:text-white">
+    <div className="min-h-screen bg-white text-[#0b0d0c]">
       <Navbar />
       <main>
         <Hero />
-        <SignalPrimitives />
-        <WherePhysicalAiTrains />
-        <TheEngine />
-        <FourSenses />
-        <Benchmarks />
-        <FieldScale />
+        <Robots />
+        <BodyBrain />
+        <Applications />
+        <HowWeBuild />
         <ResearchPapersSection />
-        <TeamInvestors />
-        <CareersSection />
+        <EnterpriseBand />
+        <div id="careers" className="scroll-mt-16">
+          <CareersSection />
+        </div>
+        <CtaBand />
       </main>
       <Footer />
     </div>

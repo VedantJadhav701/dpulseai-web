@@ -85,7 +85,7 @@ export default async function ResearchArticlePage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#141312] selection:bg-[#ed6538] selection:text-white">
+    <div className="min-h-screen bg-white text-[#141312] selection:bg-[#4a7c12] selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -98,7 +98,7 @@ export default async function ResearchArticlePage({ params }: Props) {
         <div className="max-w-4xl mx-auto px-6 pt-6">
           <Link
             href="/research"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-gray-500 hover:text-[#ed6538] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-gray-500 hover:text-[#4a7c12] transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Back to Research Index</span>
@@ -111,7 +111,7 @@ export default async function ResearchArticlePage({ params }: Props) {
             {/* Header Area */}
             <div className="mb-10">
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="font-mono text-[11px] font-medium bg-[#ed6538]/10 text-[#ed6538] px-2.5 py-1 rounded tracking-wide uppercase">
+                <span className="font-mono text-[11px] font-medium bg-[#4a7c12]/10 text-[#4a7c12] px-2.5 py-1 rounded tracking-wide uppercase">
                   {article.version}
                 </span>
                 <div className="flex items-center gap-1.5 font-mono text-xs text-gray-400">
@@ -131,7 +131,7 @@ export default async function ResearchArticlePage({ params }: Props) {
 
               {/* Abstract Card */}
               <div className="p-6 sm:p-8 rounded-[20px] bg-[#faf9f6] border border-[#e4e2dc]">
-                <div className="text-[11px] font-mono font-semibold text-[#ed6538] uppercase tracking-widest mb-2">
+                <div className="text-[11px] font-mono font-semibold text-[#4a7c12] uppercase tracking-widest mb-2">
                   ABSTRACT
                 </div>
                 <p className="text-base sm:text-lg text-gray-800 font-sans leading-relaxed font-normal">
@@ -143,13 +143,13 @@ export default async function ResearchArticlePage({ params }: Props) {
             {/* Verified Results Metrics Table */}
             {article.results && article.results.length > 0 && (
               <div className="mb-12">
-                <span className="text-xs font-mono uppercase tracking-widest text-[#ed6538] block mb-4 font-semibold">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#4a7c12] block mb-4 font-semibold">
                   VERIFIED BENCHMARKS &amp; TARGETS
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {article.results.map((res) => (
                     <div key={res.label} className="bg-white border border-[#e4e2dc] p-6 rounded-2xl shadow-2xs">
-                      <div className="text-3xl font-mono text-[#ed6538] font-light mb-1">
+                      <div className="text-3xl font-mono text-[#4a7c12] font-light mb-1">
                         {res.value}
                       </div>
                       <div className="text-xs uppercase tracking-wider text-gray-900 font-semibold mb-1">
@@ -196,7 +196,7 @@ export default async function ResearchArticlePage({ params }: Props) {
                 </a>
                 <Link
                   href="/careers"
-                  className="px-5 py-2.5 bg-[#ed6538] hover:bg-[#db552a] text-white rounded-full text-xs font-medium tracking-wide uppercase transition-colors inline-flex items-center gap-1.5 shadow-2xs"
+                  className="px-5 py-2.5 bg-[#4a7c12] hover:bg-[#db552a] text-white rounded-full text-xs font-medium tracking-wide uppercase transition-colors inline-flex items-center gap-1.5 shadow-2xs"
                 >
                   <span>We Are Hiring</span>
                   <ArrowRight size={14} />

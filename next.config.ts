@@ -3,12 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
-      { protocol: "https", hostname: "prod-image-bucket.kgen.io" },
-      { protocol: "https", hostname: "prod-image-bucket.indi.gg" },
-      { protocol: "https", hostname: "humynlabs.ai" },
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "ui-avatars.com" },
     ],
+  },
+  async redirects() {
+    return [
+      // The old data-engine page was removed; send visitors to the robots page instead.
+      { source: "/engine", destination: "/physical-ai", permanent: true },
+    ];
   },
 };
 

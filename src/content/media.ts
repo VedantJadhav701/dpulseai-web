@@ -14,12 +14,4 @@ export const media = {
     video: `${CDN}/video/hero-web.webm`,
     poster: `${CDN}/images/hero-web-frame.jpg`,
   },
-  environments: {
-    manufacturing: { video: `${CDN}/video/env-manufacturing.webm`, poster: `${CDN}/images/env-manufacturing-poster.jpg` },
-    electronics: { video: `${CDN}/video/env-electronics.webm`, poster: `${CDN}/images/env-electronics-poster.jpg` },
-    logistics: { video: `${CDN}/video/env-logistics.webm`, poster: `${CDN}/images/env-logistics-poster.jpg` },
-    retail: { video: `${CDN}/video/env-retail.webm`, poster: `${CDN}/images/env-retail-poster.jpg` },
-    hospitality: { video: `${CDN}/video/env-hospitality.webm`, poster: `${CDN}/images/env-hospitality-poster.jpg` },
-    agriculture: { video: `${CDN}/video/env-agriculture.webm`, poster: `${CDN}/images/env-agriculture-poster.jpg` },
-  },
 } as const;

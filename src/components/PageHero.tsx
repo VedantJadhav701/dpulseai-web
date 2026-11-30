@@ -1,8 +1,4 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
 
 interface PageHeroProps {
   label: string;
@@ -13,46 +9,30 @@ interface PageHeroProps {
   description?: string;
 }
 
-const PageHero: React.FC<PageHeroProps> = ({
-  label,
-  headline,
-  description,
-}) => {
+/** Banner at the top of every inner page: dark graphite, optional photo behind. */
+const PageHero: React.FC<PageHeroProps> = ({ label, headline, description, image }) => {
   return (
-    <section className="relative w-full p-2.5 sm:p-4 md:p-6 bg-white">
-      {/* Outer Rounded Hero Card matching Humyn Labs style */}
-      <div className="relative w-full min-h-[48vh] sm:min-h-[52vh] rounded-[24px] sm:rounded-[32px] md:rounded-[40px] bg-[#f79c78] overflow-hidden flex flex-col justify-between px-8 sm:px-16 pt-24 pb-12 select-none shadow-sm">
-        
-        {/* Top-Right Contact Pill */}
-        <div className="absolute top-6 right-6 sm:top-8 sm:right-10 z-20">
-          <Link
-            href="/contact"
-            className="px-4 py-1.5 rounded-full border border-white/60 bg-white/10 hover:bg-white/25 backdrop-blur-md text-xs sm:text-sm font-mono tracking-wider text-white transition-all shadow-2xs"
-          >
-            Contact
-          </Link>
-        </div>
+    <section className="relative w-full overflow-hidden bg-[#0b0d0c] text-white">
+      {image && (
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-cover bg-center opacity-35 grayscale"
+          style={{ backgroundImage: `url(${image})` }}
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0b0d0c] via-[#0b0d0c]/85 to-[#0b0d0c]/40" />
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-4xl my-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="font-mono text-xs font-semibold tracking-widest uppercase text-[#161514]/70 mb-4 block">
-              {label}
-            </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-normal text-[#161514] tracking-tight leading-[1.12]">
-              {headline}
-            </h1>
-            {description && (
-              <p className="text-base sm:text-lg text-[#2a2623] mt-4 font-sans max-w-2xl leading-relaxed">
-                {description}
-              </p>
-            )}
-          </motion.div>
-        </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#b8f25c]">
+          <span className="w-2 h-2 rounded-full bg-[#b8f25c]" />
+          {label}
+        </p>
+        <h1 className="mt-5 font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] max-w-4xl">
+          {headline}
+        </h1>
+        {description && (
+          <p className="mt-5 text-base sm:text-lg text-white/70 max-w-2xl leading-relaxed">{description}</p>
+        )}
       </div>
     </section>
   );
