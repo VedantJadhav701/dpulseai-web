@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { trainingEnvironments } from "@/data/humynData";
 import { Play, X, ShieldCheck } from "lucide-react";
+import { SafeImage, SafeVideo } from "@/components/SafeMedia";
 
 export function WherePhysicalAiTrains() {
   const [selectedEnv, setSelectedEnv] = useState<typeof trainingEnvironments[0] | null>(null);
@@ -92,7 +93,7 @@ export function WherePhysicalAiTrains() {
                 >
                   {/* Thumbnail Container */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-900">
-                    <img
+                    <SafeImage
                       src={env.posterUrl}
                       alt={env.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -157,7 +158,8 @@ export function WherePhysicalAiTrains() {
 
             {/* Video Player */}
             <div className="relative aspect-[16/9] w-full bg-black">
-              <video
+              <SafeVideo
+                key={selectedEnv.videoUrl}
                 src={selectedEnv.videoUrl}
                 poster={selectedEnv.posterUrl}
                 autoPlay

@@ -8,6 +8,8 @@
 const CDN = "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home";
 
 export const media = {
+  /** Local image shown whenever a remote video or poster fails to load. */
+  fallbackImage: "/media/fallback-env.svg",
   hero: {
     video: `${CDN}/video/hero-web.webm`,
     poster: `${CDN}/images/hero-web-frame.jpg`,

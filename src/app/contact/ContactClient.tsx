@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Mail, MapPin, Clock } from "lucide-react";
 
-const CONTACT_EMAIL = "info@dpulsai.com";
+const CONTACT_EMAIL = "vedantjadhav1414@gmail.com";
 
 export default function ContactClient() {
   const [formState, setFormState] = useState<'idle' | 'loading' | 'success' | 'mailto' | 'error'>('idle');
@@ -17,7 +17,8 @@ export default function ContactClient() {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+    // Formspree form ID (public, safe to commit). Override with NEXT_PUBLIC_FORMSPREE_ID if it changes.
+    const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID || "xzerlvvj";
 
     if (!formspreeId) {
       const name = `${data.get("firstName") ?? ""} ${data.get("lastName") ?? ""}`.trim();
@@ -152,8 +153,8 @@ export default function ContactClient() {
                   </div>
                   <div>
                     <div className="font-sans font-bold text-[13px] text-text-muted uppercase tracking-wider mb-1">Email</div>
-                    <a href="mailto:info@dpulsai.com" className="font-sans text-[16px] text-text-black hover:text-gold transition-colors font-medium block">info@dpulsai.com</a>
-                    <a href="mailto:support@dpulsai.com" className="font-sans text-[14px] text-text-mid hover:text-gold transition-colors">support@dpulsai.com</a>
+                    <a href="mailto:vedantjadhav1414@gmail.com" className="font-sans text-[16px] text-text-black hover:text-gold transition-colors font-medium block">vedantjadhav1414@gmail.com</a>
+                    <a href="mailto:vedantjadhav1414@gmail.com" className="font-sans text-[14px] text-text-mid hover:text-gold transition-colors">vedantjadhav1414@gmail.com</a>
                   </div>
                 </div>
 

@@ -173,7 +173,7 @@ export default function ResearchIndexPage() {
             We collaborate with academic research labs and independent roboticists working on Vision-Language-Action architectures, mixture-of-experts skill routing, and physical simulation.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="mailto:info@dpulsai.com?subject=Research%20Collaboration" className="btn-primary w-full sm:w-auto text-center">
+            <a href="mailto:vedantjadhav1414@gmail.com?subject=Research%20Collaboration" className="btn-primary w-full sm:w-auto text-center">
               Inquire for Research Collaboration
             </a>
             <Link

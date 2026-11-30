@@ -188,7 +188,7 @@ export default async function ResearchArticlePage({ params }: Props) {
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <a
-                  href="mailto:info@dpulsai.com?subject=Research%20Collaboration"
+                  href="mailto:vedantjadhav1414@gmail.com?subject=Research%20Collaboration"
                   className="px-5 py-2.5 bg-white hover:bg-gray-50 border border-gray-300 rounded-full text-xs font-medium uppercase tracking-wider text-[#141312] transition-colors inline-flex items-center gap-2 shadow-2xs"
                 >
                   <Mail size={14} />

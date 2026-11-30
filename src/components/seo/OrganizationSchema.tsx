@@ -23,7 +23,7 @@ export default function OrganizationSchema() {
       "@type": "ContactPoint",
       "telephone": "+91 91 75 79 0779",
       "contactType": "customer service",
-      "email": "info@dpulsai.com",
+      "email": "vedantjadhav1414@gmail.com",
       "areaServed": "Global",
       "availableLanguage": "English"
     }

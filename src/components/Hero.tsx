@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { media } from "@/content/media";
+import { SafeVideo } from "@/components/SafeMedia";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -22,7 +23,9 @@ export default function Hero() {
         
         {/* Looping WebM Video Background */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <video
+          {/* Falls back to the plain peach background if the video can't load */}
+          <SafeVideo
+            fallback={null}
             ref={videoRef}
             src={media.hero.video}
             poster={media.hero.poster}

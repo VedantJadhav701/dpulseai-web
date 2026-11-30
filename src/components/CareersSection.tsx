@@ -56,7 +56,7 @@ export function CareersSection() {
               <div className="pt-4 border-t border-gray-200 flex items-center justify-between">
                 <span className="font-mono text-xs text-gray-400">{job.type}</span>
                 <a
-                  href={`mailto:careers@dpulsai.com?subject=Application for ${encodeURIComponent(job.title)}`}
+                  href={`mailto:vedantjadhav1414@gmail.com?subject=Application for ${encodeURIComponent(job.title)}`}
                   className="px-4 py-1.5 rounded-full bg-white border border-gray-300 hover:bg-[#ed6538] hover:text-white hover:border-[#ed6538] text-gray-800 text-xs font-mono transition-colors shadow-2xs"
                 >
                   Apply Role →
@@ -73,10 +73,10 @@ export function CareersSection() {
             We are always looking for exceptional mathematicians, ROS2 kernel hackers, and machine vision architects. Send your resume and GitHub to:
           </p>
           <a
-            href="mailto:careers@dpulsai.com"
+            href="mailto:vedantjadhav1414@gmail.com"
             className="inline-flex items-center gap-2 font-mono text-base text-[#ed6538] hover:underline font-semibold"
           >
-            careers@dpulsai.com
+            vedantjadhav1414@gmail.com
           </a>
         </div>
       </div>

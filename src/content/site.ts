@@ -6,10 +6,10 @@ export const siteConfig = {
   url: "https://dpulsai.com",
   liveDomain: "https://dpulsai.com",
   email: {
-    general: "info@dpulsai.com",
-    support: "support@dpulsai.com",
-    research: "info@dpulsai.com", // [TODO: owner confirm dedicated research email]
-    partnerships: "info@dpulsai.com",
+    general: "vedantjadhav1414@gmail.com",
+    support: "vedantjadhav1414@gmail.com",
+    research: "vedantjadhav1414@gmail.com",
+    partnerships: "vedantjadhav1414@gmail.com",
   },
   phone: "+91 91 75 79 0779",
   phoneFormatted: "+91 91 75 79 0779",
