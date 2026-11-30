@@ -186,6 +186,17 @@
 }
 .spotlight:hover::before { opacity: 1; }
 
+/* Fine horizontal scan lines over footage (CRT / sensor-feed feel) */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.09) 0px,
+    rgba(255, 255, 255, 0.09) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
 /* ---------- Keyframes ---------- */
 @keyframes domainprogress {
   from { transform: scaleX(0); }

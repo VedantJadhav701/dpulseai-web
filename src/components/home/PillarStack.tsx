@@ -39,7 +39,7 @@ export function PillarStack() {
   }, []);
 
   return (
-    <section className="relative bg-white py-24 sm:py-32">
+    <section id="what-we-do" className="relative bg-white py-24 sm:py-32 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div data-reveal className="max-w-2xl">
           <p className="label">What we do</p>
