@@ -8,6 +8,7 @@ import { PaperList } from "@/components/PaperList";
 import { Marquee } from "@/components/home/Marquee";
 import { PillarStack } from "@/components/home/PillarStack";
 import { VideoReveal } from "@/components/home/VideoReveal";
+import { AgriSection } from "@/components/home/AgriSection";
 import { Stats } from "@/components/home/Stats";
 import { ScrubText } from "@/components/home/ScrubText";
 import { pillars } from "@/content/products";
@@ -41,6 +42,8 @@ export default function Home() {
         <PillarStack />
 
         <VideoReveal />
+
+        <AgriSection />
 
         {/* Numbers */}
         <section className="py-24 sm:py-32">

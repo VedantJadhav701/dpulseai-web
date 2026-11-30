@@ -63,7 +63,18 @@ export default function Hero() {
       {/* Video, duotoned into the brand blue (the wrapper carries the pale-blue base the video multiplies over) */}
       <div data-hero-media className="absolute inset-0 bg-[#dbe6ff] will-change-transform">
         <SafeVideo
-          fallback={null}
+          // If the hero clip can't load, fall back to our own self-hosted agriculture clip
+          fallback={
+            <video
+              src={media.agri.video}
+              poster={media.agri.poster}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover grayscale contrast-[1.15] brightness-[1.05] mix-blend-multiply"
+            />
+          }
           src={media.hero.video}
           poster={media.hero.poster}
           autoPlay

@@ -1,16 +1,23 @@
 /**
- * All site videos and posters in one place. Files live in /public/videos.
+ * All site videos and posters in one place.
  *
- * Current clips are royalty-free stock footage from Mixkit (Stock Video Free License,
- * commercial use, no attribution required), compressed for the web:
- *   - hero:   robot planting seedlings        (mixkit #47260)
- *   - reveal: industrial arm on a factory line (mixkit #47258)
+ * hero   — TEMPORARY: loaded from Humyn Labs' CDN (their footage, not ours). Replace with our own
+ *          or licensed footage before launch. If it fails to load, the hero falls back to `agri`.
+ * agri   — royalty-free Mixkit stock (robot planting seedlings, #47260), self-hosted in /public/videos
+ * reveal — royalty-free Mixkit stock (industrial arm on a factory line, #47258), self-hosted
+ *
  * To use your own footage, drop the file in /public/videos and change the path here.
  */
+const HUMYN_CDN = "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home";
+
 export const media = {
   /** Local image shown whenever a video or poster fails to load. */
   fallbackImage: "/media/fallback-env.svg",
   hero: {
+    video: `${HUMYN_CDN}/video/hero-web.webm`,
+    poster: `${HUMYN_CDN}/images/hero-web-frame.jpg`,
+  },
+  agri: {
     video: "/videos/hero-agri-robot.mp4",
     poster: "/videos/hero-agri-robot.jpg",
   },
