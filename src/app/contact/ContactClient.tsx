@@ -195,15 +195,19 @@ export default function ContactClient() {
               <hr className="my-8 border-gray-mid" />
               
               <div className="space-y-4">
-                <Link href="/applied-domains#robotics" className="block w-full text-center border border-[#1B5FA8] text-[#1B5FA8] font-sans font-bold py-3 rounded hover:bg-[#1B5FA8] hover:text-white transition-colors">
-                  Robotics Brain (VLM/VLA) Inquiries →
-                </Link>
-                <Link href="/applied-domains#agriculture" className="block w-full text-center border border-[#1A7A6E] text-[#1A7A6E] font-sans font-bold py-3 rounded hover:bg-[#1A7A6E] hover:text-white transition-colors">
-                  Agriculture Physical AI Inquiries →
-                </Link>
-                <Link href="/what-we-do#products" className="block w-full text-center border border-gold text-gold font-sans font-bold py-3 rounded hover:bg-gold hover:text-white transition-colors">
-                  Healthcare Bot & Product Demos →
-                </Link>
+                {[
+                  { href: "/products#physical-ai", label: "Physical AI & Robots →" },
+                  { href: "/products#ai-solutions", label: "AI Solutions →" },
+                  { href: "/products#government", label: "Government Projects →" },
+                ].map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="block w-full text-center border border-[#071330]/20 text-[#071330] font-sans font-semibold py-3 rounded-full hover:bg-[#071330] hover:text-white transition-colors"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
               </div>
 
               <hr className="my-8 border-gray-mid" />

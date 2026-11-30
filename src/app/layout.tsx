@@ -40,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-white text-[#141312] selection:bg-[#b8f25c] selection:text-[#0b0d0c]`}>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-white text-[#141312] selection:bg-[#6ea8ff] selection:text-[#071330]`}>
         {children}
       </body>
     </html>

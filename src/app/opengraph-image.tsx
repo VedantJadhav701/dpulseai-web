@@ -28,7 +28,7 @@ export default async function Image() {
         <div style={{ fontSize: 52, color: "#161514", letterSpacing: -1 }}>
           We build the robots, and the minds inside them.
         </div>
-        <div style={{ width: 120, height: 6, background: "#4a7c12", borderRadius: 3 }} />
+        <div style={{ width: 120, height: 6, background: "#1f4fd1", borderRadius: 3 }} />
       </div>
     ),
     size,
