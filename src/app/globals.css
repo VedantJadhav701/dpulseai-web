@@ -187,6 +187,10 @@
 .spotlight:hover::before { opacity: 1; }
 
 /* ---------- Keyframes ---------- */
+@keyframes domainprogress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 @keyframes scrollhint {
   0% { transform: translate(-50%, 0); opacity: 1; }
   70% { transform: translate(-50%, 10px); opacity: 0; }

@@ -25,4 +25,11 @@ export const media = {
     video: "/videos/factory-arm.mp4",
     poster: "/videos/factory-arm.jpg",
   },
+  /** "Where our robots work" — illustrative royalty-free stock, self-hosted */
+  domains: {
+    agriculture: { video: "/videos/domain-agriculture.mp4", poster: "/videos/domain-agriculture.jpg" }, // Pexels #28867432
+    greenhouse: { video: "/videos/hero-agri-robot.mp4", poster: "/videos/hero-agri-robot.jpg" }, // Mixkit #47260
+    manufacturing: { video: "/videos/domain-manufacturing.mp4", poster: "/videos/domain-manufacturing.jpg" }, // Mixkit #47256
+    logistics: { video: "/videos/domain-logistics.mp4", poster: "/videos/domain-logistics.jpg" }, // Mixkit #20770
+  },
 } as const;
