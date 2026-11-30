@@ -52,7 +52,7 @@ const FinalCTA = () => {
               </div>
               <h3 className="font-serif text-[24px] text-white mb-3">Equipment / OEM Partner</h3>
               <p className="font-sans text-white/70 text-[15px] leading-relaxed mb-6">
-                Embed our hardware-agnostic robotics brain and modular Work Chips into your tractors, boom sprayers, or robotic chassis.
+                Deploy our complete robots, or embed our robotics brain and modular Work Chips into your tractors, boom sprayers, or robotic chassis.
               </p>
             </div>
             <Link

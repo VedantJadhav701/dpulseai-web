@@ -49,12 +49,12 @@ export default function Hero() {
         {/* Center Headline & Subtitle matching DPULSE AI Identity */}
         <div className="relative z-20 max-w-4xl mx-auto my-auto flex flex-col items-center">
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-normal text-[#161514] tracking-tight leading-[1.08] mb-6 font-sans">
-            We build the intelligence,<br />
-            <span className="font-normal">not the machines.</span>
+            We build the robots,<br />
+            <span className="font-normal">and the minds inside them.</span>
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-[#2a2623] max-w-2xl mx-auto font-sans font-normal leading-relaxed">
-            General-purpose intelligence for the physical world — foundational robotics brains, autonomous agriculture, and sovereign enterprise AI.
+            DPULSE AI is a physical AI startup building complete robots — hardware, robotics brain, and on-device AI — for agriculture, industry, and the enterprise.
           </p>
         </div>
 

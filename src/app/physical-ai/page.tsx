@@ -9,7 +9,7 @@ import { ArrowRight, Eye, Brain, Move, ShieldAlert, Cpu, Sparkles, CheckCircle2 
 
 export const metadata: Metadata = {
   title: "Physical AI | The Software Brain for Physical Machines | DPULSE AI",
-  description: "Hardware-agnostic intelligence for the physical world: World Models, Vision-Language-Action (VLA) architectures, and modular Work Chips.",
+  description: "Full-stack physical AI robots — hardware and intelligence: World Models, Vision-Language-Action (VLA) architectures, and modular Work Chips.",
 };
 
 export default function PhysicalAIPage() {
@@ -78,12 +78,12 @@ export default function PhysicalAIPage() {
 
       <PageHero
         label="PHYSICAL INTELLIGENCE"
-        headline="The Software Brain for Physical AI. Hardware-Agnostic."
+        headline="Complete Physical AI Robots. Body and Brain."
         image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1920"
         alt="Robotic arm and automated physical artificial intelligence systems"
       />
 
-      {/* Software Only Notice Banner */}
+      {/* Full-Stack Robotics Banner */}
       <section className="bg-white border-b border-border py-8 px-6 md:px-24">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-6 rounded-xl bg-cream border border-border">
           <div className="flex items-start gap-4">
@@ -92,10 +92,10 @@ export default function PhysicalAIPage() {
             </div>
             <div>
               <h3 className="font-serif text-[18px] text-text-black mb-1">
-                Software Only — No Hardware Manufacturing
+                Full-Stack Robotics — Hardware and Intelligence
               </h3>
               <p className="font-sans text-text-mid text-[14px] leading-relaxed">
-                DPULSE AI does not manufacture tractors, robotic arms, or silicon chips. We engineer the hardware-agnostic cognitive software stack that integrates directly into equipment manufactured by our commercial partners via high-speed C++/Python APIs and ROS2/gRPC bridges.
+                DPULSE AI designs and builds complete physical AI robots — mechanical hardware, sensing, and the cognitive software stack that drives them. Our robotics brain also integrates with partner equipment through high-speed C++/Python APIs and ROS2/gRPC bridges.
               </p>
             </div>
           </div>
@@ -231,7 +231,7 @@ export default function PhysicalAIPage() {
             Transforming Agriculture with Physical AI
           </h2>
           <p className="font-sans text-text-mid text-[17px] leading-relaxed max-w-3xl mx-auto mb-8">
-            Severe agricultural labor shortages compromise harvesting yields and crop vitality across millions of acres. Our hardware-agnostic physical AI stack embeds into standard tractors and sprayers, performing autonomous selective harvesting, precision weeding, and yield monitoring.
+            Severe agricultural labor shortages compromise harvesting yields and crop vitality across millions of acres. Our agricultural robots — and the physical AI stack that also embeds into standard tractors and sprayers — perform autonomous selective harvesting, precision weeding, and yield monitoring.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/agriculture" className="btn-primary w-full sm:w-auto">

@@ -85,7 +85,7 @@ export default function StackDiagram() {
       </div>
 
       <div className="mt-10 pt-6 border-t border-gray-mid text-center text-xs font-sans text-text-muted">
-        Software-Only Architecture · Hardware-Agnostic · Zero Cloud Dependency for Critical Sensorimotor Loops
+        Full-Stack Robotics · Hardware + Intelligence · Zero Cloud Dependency for Critical Sensorimotor Loops
       </div>
     </div>
   );

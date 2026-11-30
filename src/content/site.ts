@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "DPULSE AI",
   legalName: "DPULSE AI PRIVATE LIMITED",
-  tagline: "General-purpose intelligence for the physical world.",
-  positioning: "We build the intelligence, not the machines. Custom AI models for organizations, and a hardware-agnostic brain for physical AI.",
+  tagline: "Full-stack physical AI robots for the real world.",
+  positioning: "We build the robots and the minds inside them. Full-stack physical AI robots, and custom AI models for organizations.",
   url: "https://dpulseai.com",
   liveDomain: "https://dpulsai.com",
   email: {

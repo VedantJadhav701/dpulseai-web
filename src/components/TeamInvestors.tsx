@@ -38,7 +38,7 @@ export function TeamInvestors() {
       <div className="max-w-4xl mx-auto px-6 mt-14 text-center">
         <blockquote className="p-8 rounded-2xl bg-white border border-[#e4e2dc] shadow-2xs">
           <p className="text-lg sm:text-xl font-light text-gray-800 italic leading-relaxed">
-            &ldquo;We build the intelligence, not the machines. Custom AI models for organizations, and a hardware-agnostic brain for physical AI.&rdquo;
+            &ldquo;We build the robots and the minds inside them. Full-stack physical AI robots, and custom AI models for organizations.&rdquo;
           </p>
           <div className="mt-3 font-mono text-xs text-gray-500 uppercase tracking-widest">
             — DPULSE AI FOUNDATIONAL CHARTER

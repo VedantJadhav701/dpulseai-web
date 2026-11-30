@@ -15,12 +15,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DPULSE AI · The Research & Data Engine for Physical AI",
-  description: "We turn real-world action into physical understanding for the robots that work beside us. Foundational VLM, VLA, and Robotics Brain development.",
-  keywords: ["Physical AI", "Robotics Brain", "VLA", "VLM", "Humyn", "Dpulse AI", "Autonomous Agriculture", "Signal Primitives"],
+  title: "DPULSE AI · Physical AI Robots, Built End to End",
+  description: "DPULSE AI is a physical AI startup building complete robots — hardware, robotics brain, and on-device AI — for agriculture, industry, and the enterprise.",
+  keywords: ["Physical AI", "Robotics Brain", "VLA", "VLM", "Dpulse AI", "Autonomous Agriculture", "Signal Primitives"],
   openGraph: {
-    title: "DPULSE AI · The Research & Data Engine for Physical AI",
-    description: "Turning human action into physical understanding for robots. Multi-modal VLA models and autonomous robotics brain.",
+    title: "DPULSE AI · Physical AI Robots, Built End to End",
+    description: "Full-stack physical AI robots: hardware, VLA models, and an autonomous robotics brain.",
     type: "website",
     locale: "en_US",
   },
