@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 
-const inter = Inter({
+// Clean grotesque for UI and headings
+const interTight = Inter_Tight({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
+// Elegant serif used for italic accent words in headlines
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-accent",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -23,11 +29,12 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://dpulsai.com"),
   title: "DPULSE AI · Physical AI Robots, Built End to End",
-  description: "DPULSE AI is a physical AI startup building complete robots — hardware, robotics brain, and on-device AI — for agriculture, industry, and the enterprise.",
-  keywords: ["Physical AI", "Robotics Brain", "VLA", "VLM", "Dpulse AI", "Autonomous Agriculture", "Agricultural Robots", "Robotics Startup India"],
+  description:
+    "DPULSE AI is an AI startup from India building physical AI robots, AI solutions, and digital systems for government.",
+  keywords: ["Physical AI", "Robotics", "Gen AI", "Agentic AI", "Dpulse AI", "AI Startup India", "Government AI"],
   openGraph: {
     title: "DPULSE AI · Physical AI Robots, Built End to End",
-    description: "Full-stack physical AI robots: hardware, VLA models, and an autonomous robotics brain.",
+    description: "Physical AI robots, AI solutions and government systems — built in India.",
     type: "website",
     locale: "en_US",
   },
@@ -39,8 +46,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-white text-[#141312] selection:bg-[#6ea8ff] selection:text-[#071330]`}>
+    <html lang="en">
+      <body
+        className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased bg-white text-[#071330] selection:bg-[#6ea8ff] selection:text-[#071330]`}
+      >
+        <SmoothScroll />
         {children}
       </body>
     </html>

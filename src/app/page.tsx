@@ -5,20 +5,24 @@ import Hero from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { PaperList } from "@/components/PaperList";
+import { Marquee } from "@/components/home/Marquee";
+import { PillarStack } from "@/components/home/PillarStack";
+import { VideoReveal } from "@/components/home/VideoReveal";
+import { Stats } from "@/components/home/Stats";
+import { ScrubText } from "@/components/home/ScrubText";
 import { pillars } from "@/content/products";
 import { papers } from "@/content/papers";
 
+const allProducts = pillars.flatMap((p) => p.groups.flatMap((g) => g.products));
 // Products with a live link (Vidya has its own "Built for India" panel below)
-const liveProducts = pillars
-  .flatMap((p) => p.groups.flatMap((g) => g.products))
-  .filter((p) => p.url && p.name !== "Vidya");
+const liveProducts = allProducts.filter((p) => p.url && p.name !== "Vidya");
 
-function SectionTitle({ eyebrow, title, action }: { eyebrow: string; title: string; action?: React.ReactNode }) {
+function Heading({ eyebrow, children, action }: { eyebrow: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div>
-        <p className="text-xs uppercase tracking-[0.25em] text-[#1f4fd1]">{eyebrow}</p>
-        <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#071330]">{title}</h2>
+    <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+      <div className="max-w-2xl">
+        <p className="text-sm text-[#1f4fd1] font-medium">{eyebrow}</p>
+        <h2 className="mt-3 text-4xl sm:text-6xl font-medium tracking-[-0.035em] leading-[1.02] text-[#071330]">{children}</h2>
       </div>
       {action}
     </div>
@@ -32,109 +36,120 @@ export default function Home() {
       <main>
         <Hero />
 
-        {/* What we do */}
-        <section className="py-20 sm:py-28">
+        <Marquee items={allProducts.map((p) => p.name)} />
+
+        <PillarStack />
+
+        <VideoReveal />
+
+        {/* Numbers */}
+        <section className="py-24 sm:py-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <SectionTitle eyebrow="What we do" title="Three ways we build with AI." />
-            <div className="mt-12 grid gap-5 md:grid-cols-3">
-              {pillars.map((p) => (
-                <Link
-                  key={p.id}
-                  href={`/products#${p.id}`}
-                  className="group flex flex-col rounded-2xl bg-[#f4f6fb] p-7 hover:bg-[#071330] transition-colors"
-                >
-                  <span className="text-sm font-medium text-[#1f4fd1] group-hover:text-[#6ea8ff]">{p.number}</span>
-                  <h3 className="mt-6 font-display text-2xl font-semibold text-[#071330] group-hover:text-white">{p.title}</h3>
-                  <p className="mt-2 text-[15px] text-[#51607a] group-hover:text-white/70">{p.summary}</p>
-                  <p className="mt-6 text-sm text-[#071330]/80 group-hover:text-white/80">
-                    {p.groups.flatMap((g) => g.products.map((x) => x.name)).join(" · ")}
-                  </p>
-                  <span className="mt-auto pt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[#071330] group-hover:text-white">
-                    View <ArrowRight className="w-4 h-4" />
-                  </span>
-                </Link>
-              ))}
+            <Heading eyebrow="At a glance">
+              Small team. <span className="font-accent italic font-normal text-[#1f4fd1]">Real</span> products.
+            </Heading>
+            <div className="mt-14">
+              <Stats
+                items={[
+                  { value: allProducts.length, label: "Products & projects" },
+                  { value: pillars.length, label: "Focus areas" },
+                  { value: papers.length, label: "Research papers" },
+                  { value: 11, label: "Indian languages in Vidya" },
+                ]}
+              />
             </div>
           </div>
         </section>
 
         {/* Live products */}
-        <section className="py-20 sm:py-28 bg-[#f4f6fb]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <SectionTitle
+        <section className="relative py-24 sm:py-32 bg-[#f5f7fc] overflow-hidden">
+          <div aria-hidden className="absolute inset-0 dot-grid-light [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
+            <Heading
               eyebrow="Products"
-              title="Try what we've built."
               action={
-                <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f4fd1]">
+                <Link href="/products" className="btn btn-outline self-start sm:self-auto">
                   All products <ArrowRight className="w-4 h-4" />
                 </Link>
               }
-            />
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            >
+              Try what we&apos;ve <span className="font-accent italic font-normal text-[#1f4fd1]">built.</span>
+            </Heading>
+            <div data-reveal-stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {liveProducts.map((p) => (
-                <ProductCard key={p.name} product={p} />
+                <div key={p.name} className="h-full">
+                  <ProductCard product={p} />
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* Built for India */}
-        <section className="py-20 sm:py-28">
+        <section className="py-24 sm:py-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="rounded-3xl bg-[#071330] text-white p-8 sm:p-14 grid gap-8 md:grid-cols-[1.3fr_1fr] items-center">
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-[#6ea8ff]">Built for India</p>
-                <h2 className="mt-4 font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
-                  Vidya teaches every student in their own language.
-                </h2>
-                <p className="mt-4 text-white/70 max-w-lg">
-                  A multilingual NCERT learning companion with step-by-step answers in 11 Indian languages.
-                </p>
-              </div>
-              <div className="md:justify-self-end">
-                <a
-                  href="https://vidya-edu.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#071330] font-semibold hover:bg-[#dbe7ff] transition-colors"
-                >
-                  Try Vidya <ArrowUpRight className="w-4 h-4" />
-                </a>
+            <div
+              data-reveal
+              className="noise relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[#0c1f4d] via-[#071330] to-[#050d24] text-white p-8 sm:p-14 lg:p-16"
+            >
+              <div aria-hidden className="absolute -right-20 -bottom-40 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(110,168,255,0.35),transparent_65%)]" />
+              <div className="relative z-10 grid gap-10 md:grid-cols-[1.4fr_1fr] items-end">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs text-white/80">
+                    🇮🇳 Built for India
+                  </span>
+                  <h2 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.035em] leading-[1.03]">
+                    Every student, in <span className="font-accent italic font-normal text-[#9cc2ff]">their own</span> language.
+                  </h2>
+                  <p className="mt-5 text-white/65 max-w-lg text-lg">
+                    Vidya is a multilingual NCERT learning companion with step-by-step answers in 11 Indian languages.
+                  </p>
+                </div>
+                <div className="md:justify-self-end">
+                  <a href="https://vidya-edu.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn btn-light">
+                    Try Vidya <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Research */}
-        <section className="pb-20 sm:pb-28">
+        <section className="pb-24 sm:pb-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <SectionTitle
+            <Heading
               eyebrow="Research"
-              title="Latest papers."
               action={
-                <Link href="/research" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f4fd1]">
+                <Link href="/research" className="btn btn-outline self-start sm:self-auto">
                   All research <ArrowRight className="w-4 h-4" />
                 </Link>
               }
-            />
-            <div className="mt-10">
+            >
+              Latest <span className="font-accent italic font-normal text-[#1f4fd1]">papers.</span>
+            </Heading>
+            <div className="mt-12">
               <PaperList papers={papers.slice(0, 3)} showSummary={false} />
             </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="bg-[#0c1f4d] text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight max-w-xl">
-              Have a problem AI or robots could solve?
-            </h2>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white text-[#071330] font-semibold hover:bg-[#dbe7ff] transition-colors shrink-0"
-            >
-              Talk to us <ArrowUpRight className="w-4 h-4" />
-            </Link>
+        {/* Statement + CTA */}
+        <section className="noise relative overflow-hidden bg-[#071330] py-28 sm:py-40">
+          <div aria-hidden className="absolute inset-0 dot-grid-dark opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+            <ScrubText
+              text="We believe the next wave of AI will not live only on screens. It will work in fields, factories and offices — built right here in India."
+              accent={["fields", "factories", "India"]}
+            />
+            <div data-reveal className="mt-14 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn btn-light">
+                Talk to us <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link href="/products" className="btn btn-glass">
+                See all products
+              </Link>
+            </div>
           </div>
         </section>
       </main>

@@ -19,13 +19,16 @@ export default function CompanyPage() {
     <div className="min-h-screen bg-white">
       <Navbar />
       <main>
-        <PageHero label="Company" headline="An AI startup from India." />
+        <PageHero
+          label="Company"
+          headline={<>An AI startup <span className="font-accent italic font-normal text-[#9cc2ff]">from India.</span></>}
+        />
 
         {/* About */}
         <section className="py-16 sm:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid gap-10 md:grid-cols-[1fr_1.4fr]">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#071330]">About us</h2>
-            <div className="space-y-5 text-lg text-[#51607a] leading-relaxed">
+            <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[#071330]">About us</h2>
+            <div data-reveal className="space-y-5 text-xl text-[#51607a] leading-relaxed">
               <p>
                 {siteConfig.legalName} is based in Pune. We build physical AI robots — the hardware and the AI brain
                 that drives them — alongside practical AI products for organisations and government.
@@ -36,11 +39,11 @@ export default function CompanyPage() {
         </section>
 
         {/* Careers */}
-        <section id="careers" className="scroll-mt-20 py-16 sm:py-24 bg-[#f4f6fb]">
+        <section id="careers" className="scroll-mt-20 py-16 sm:py-24 bg-[#f5f7fc]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#071330]">Careers</h2>
+            <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[#071330]">Careers</h2>
             <p className="mt-3 text-[#51607a]">We&apos;re hiring. Send your CV to apply.</p>
-            <ul className="mt-10 divide-y divide-[#e3e8f2] border-y border-[#e3e8f2]">
+            <ul data-reveal-stagger className="mt-10 divide-y divide-[#e3e8f2] border-y border-[#e3e8f2]">
               {careersData.map((job) => (
                 <li key={job.title}>
                   <a
@@ -48,7 +51,7 @@ export default function CompanyPage() {
                     className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-5"
                   >
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-[#071330] group-hover:text-[#1f4fd1] transition-colors">
+                      <h3 className="text-xl font-medium tracking-[-0.02em] text-[#071330] group-hover:text-[#1f4fd1] transition-colors">
                         {job.title}
                       </h3>
                       <p className="text-sm text-[#51607a]">
@@ -68,7 +71,7 @@ export default function CompanyPage() {
         {/* Contact */}
         <section className="py-16 sm:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid gap-10 md:grid-cols-[1fr_1.4fr]">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#071330]">Contact</h2>
+            <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[#071330]">Contact</h2>
             <div>
               <ul className="space-y-4 text-[#071330]">
                 <li className="flex items-start gap-3">
@@ -88,7 +91,7 @@ export default function CompanyPage() {
               </ul>
               <Link
                 href="/contact"
-                className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071330] text-white font-semibold hover:bg-[#0c1f4d] transition-colors"
+                className="mt-8 btn btn-dark"
               >
                 Send us a message <ArrowUpRight className="w-4 h-4" />
               </Link>

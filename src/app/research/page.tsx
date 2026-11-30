@@ -15,7 +15,11 @@ export default function ResearchPage() {
     <div className="min-h-screen bg-white">
       <Navbar />
       <main>
-        <PageHero label="Research" headline="Published research." description="Preprints from our team, openly available on Zenodo." />
+        <PageHero
+          label="Research"
+          headline={<>Published <span className="font-accent italic font-normal text-[#9cc2ff]">research.</span></>}
+          description="Preprints from our team, openly available on Zenodo."
+        />
         <section className="py-16 sm:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <PaperList papers={papers} />
