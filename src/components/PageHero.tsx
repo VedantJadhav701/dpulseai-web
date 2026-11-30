@@ -15,9 +15,8 @@ const PageHero: React.FC<PageHeroProps> = ({ label, headline, description }) => 
     <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-40 pb-16 sm:pt-48 sm:pb-20 text-center">
       <span
         data-reveal
-        className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/70 backdrop-blur-md px-4 py-1.5 text-sm text-[#1f3a8a] shadow-[0_4px_14px_rgba(16,16,64,0.12)]"
+        className="label !text-[#1f3a8a] rounded-full bg-white/75 backdrop-blur-md px-3.5 py-2 shadow-[inset_0_0_0_1px_rgba(7,19,48,0.08),0_4px_12px_rgba(7,19,48,0.08)]"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-[#1f4fd1] shadow-[0_0_8px_#4c7dff]" />
         {label}
       </span>
       <h1

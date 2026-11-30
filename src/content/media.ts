@@ -1,17 +1,21 @@
 /**
- * All site videos and posters in one place.
+ * All site videos and posters in one place. Files live in /public/videos.
  *
- * TEMPORARY: these are placeholder clips until DPULSE AI's own robot footage
- * (or AI-generated video) is ready. To swap a video, change the URL here only —
- * either a full https:// URL or a file placed in /public (e.g. "/videos/hero.mp4").
+ * Current clips are royalty-free stock footage from Mixkit (Stock Video Free License,
+ * commercial use, no attribution required), compressed for the web:
+ *   - hero:   robot planting seedlings        (mixkit #47260)
+ *   - reveal: industrial arm on a factory line (mixkit #47258)
+ * To use your own footage, drop the file in /public/videos and change the path here.
  */
-const CDN = "https://prod-image-bucket.kgen.io/humyn-bd-web-cdn-assets/assets/home";
-
 export const media = {
-  /** Local image shown whenever a remote video or poster fails to load. */
+  /** Local image shown whenever a video or poster fails to load. */
   fallbackImage: "/media/fallback-env.svg",
   hero: {
-    video: `${CDN}/video/hero-web.webm`,
-    poster: `${CDN}/images/hero-web-frame.jpg`,
+    video: "/videos/hero-agri-robot.mp4",
+    poster: "/videos/hero-agri-robot.jpg",
+  },
+  reveal: {
+    video: "/videos/factory-arm.mp4",
+    poster: "/videos/factory-arm.jpg",
   },
 } as const;

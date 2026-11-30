@@ -42,7 +42,7 @@ export function PillarStack() {
     <section className="relative bg-white py-24 sm:py-32">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div data-reveal className="max-w-2xl">
-          <p className="text-sm text-[#1f4fd1] font-medium">What we do</p>
+          <p className="label">What we do</p>
           <h2 className="mt-3 text-4xl sm:text-6xl font-medium tracking-[-0.035em] leading-[1.02] text-[#071330]">
             Three ways we <span className="font-accent italic font-normal text-[#1f4fd1]">build</span> with AI.
           </h2>
@@ -56,7 +56,7 @@ export function PillarStack() {
               <article
                 key={p.id}
                 data-pillar
-                className={`sticky noise ${bg} text-white rounded-[32px] overflow-hidden origin-top will-change-transform`}
+                className={`sticky noise ${bg} text-white rounded-2xl overflow-hidden origin-top will-change-transform`}
                 style={{ top: `${96 + i * 24}px` }}
               >
                 <div

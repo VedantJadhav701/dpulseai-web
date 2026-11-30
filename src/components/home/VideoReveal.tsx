@@ -36,8 +36,8 @@ export function VideoReveal() {
         <SafeVideo
           data-vr-video
           fallback={null}
-          src={media.hero.video}
-          poster={media.hero.poster}
+          src={media.reveal.video}
+          poster={media.reveal.poster}
           autoPlay
           loop
           muted

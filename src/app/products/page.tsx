@@ -42,7 +42,7 @@ export default function ProductsPage() {
           >
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
               <div data-reveal>
-                <p className="text-sm font-medium text-[#1f4fd1]">{p.number}</p>
+                <p className="label">{p.number} / {p.title}</p>
                 <h2 className="mt-2 text-4xl sm:text-6xl font-medium tracking-[-0.035em] text-[#071330]">{p.title}</h2>
                 <p className="mt-4 text-lg text-[#51607a] max-w-xl">{p.summary}</p>
               </div>

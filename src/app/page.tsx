@@ -21,7 +21,7 @@ function Heading({ eyebrow, children, action }: { eyebrow: string; children: Rea
   return (
     <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
       <div className="max-w-2xl">
-        <p className="text-sm text-[#1f4fd1] font-medium">{eyebrow}</p>
+        <p className="label">{eyebrow}</p>
         <h2 className="mt-3 text-4xl sm:text-6xl font-medium tracking-[-0.035em] leading-[1.02] text-[#071330]">{children}</h2>
       </div>
       {action}
@@ -90,7 +90,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div
               data-reveal
-              className="noise relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[#0c1f4d] via-[#071330] to-[#050d24] text-white p-8 sm:p-14 lg:p-16"
+              className="noise relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1f4d] via-[#071330] to-[#050d24] text-white p-8 sm:p-14 lg:p-16"
             >
               <div aria-hidden className="absolute -right-20 -bottom-40 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(110,168,255,0.35),transparent_65%)]" />
               <div className="relative z-10 grid gap-10 md:grid-cols-[1.4fr_1fr] items-end">

@@ -37,7 +37,7 @@ export function ProductCard({ product, category }: { product: Product; category?
     </>
   );
   const cls =
-    "spotlight group flex flex-col h-full rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgba(7,19,48,0.05),inset_0_0_0_1px_#e3e8f2] transition-[transform,box-shadow] duration-500";
+    "spotlight group flex flex-col h-full rounded-xl bg-white p-7 shadow-[0_1px_2px_rgba(7,19,48,0.05),inset_0_0_0_1px_#e3e8f2] transition-[transform,box-shadow] duration-500";
   return url ? (
     <a
       href={url}
