@@ -102,7 +102,7 @@ export default function Hero() {
             data-hero-chip
             className="label !text-[#071330] !text-[10px] sm:!text-[0.72rem] !tracking-[0.06em] sm:!tracking-[0.14em] whitespace-nowrap rounded-full bg-white/35 backdrop-blur-md px-3.5 py-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45)]"
           >
-            Physical AI · AI Solutions · Government
+            Physical AI · AI Solutions · Government Projects
           </span>
 
           <h1 className="mt-7 max-w-5xl text-[2.6rem] leading-[1.02] sm:text-6xl md:text-7xl lg:text-[88px] font-medium tracking-[-0.04em]">
