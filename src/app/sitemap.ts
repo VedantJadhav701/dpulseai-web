@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/content/site";
 
-const routes = ["", "/products", "/research", "/company", "/contact", "/terms"];
+const routes = ["", "/products", "/research", "/developers", "/company", "/contact", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

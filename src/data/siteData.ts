@@ -1,31 +1,24 @@
-/** Open roles shown in the Careers section. */
+/** Open roles shown on /company#careers. We are currently hiring interns only. */
 export const careersData = [
   {
-    title: "AI Robotics Research Scientist (VLA / World Models)",
-    department: "Physical AI Core",
-    type: "Full-time",
+    title: "AI / ML Intern",
+    department: "AI Solutions",
+    type: "Internship",
     location: "Pune, India / Hybrid",
-    desc: "Train large-scale Vision-Language-Action policies and generative world models for robotic manipulators and mobile field units.",
+    desc: "Work on RAG assistants, language models and data science projects for real clients.",
   },
   {
-    title: "C++20 Embedded Runtime Engineer",
-    department: "Platform Engineering",
-    type: "Full-time",
+    title: "Robotics Intern",
+    department: "Physical AI",
+    type: "Internship",
     location: "Pune, India",
-    desc: "Design deterministic, zero-allocation C++ inference kernels for on-device NPUs, ROS2 bridges, and micro-second safety gates.",
+    desc: "Help build and test our robots — perception, control and on-device AI.",
   },
   {
-    title: "Autonomous Agriculture Field Lead",
-    department: "Agricultural Robotics",
-    type: "Full-time",
-    location: "Maharashtra, India",
-    desc: "Deploy autonomous tractor implements, canopy perception pipelines, and real-world farm test rigs across active acreage.",
-  },
-  {
-    title: "Enterprise Domain SLM Systems Architect",
-    department: "Enterprise AI",
-    type: "Full-time",
-    location: "Pune, India",
-    desc: "Architect air-gapped small language models (3B-8B), on-premise vector pipelines, and sovereign data intelligence platforms.",
+    title: "Software Development Intern",
+    department: "Engineering",
+    type: "Internship",
+    location: "Pune, India / Hybrid",
+    desc: "Build web apps and platforms used by government and enterprise customers.",
   },
 ];

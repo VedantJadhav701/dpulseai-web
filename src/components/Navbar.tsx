@@ -9,9 +9,9 @@ import { papers, formatPaperDate } from "@/content/papers";
 
 const links = [
   { label: "Products", href: "/products" },
-  { label: "Physical AI", href: "/products#physical-ai" },
-  { label: "AI Solutions", href: "/products#ai-solutions" },
+  { label: "Government", href: "/products#government" },
   { label: "Research", href: "/research" },
+  { label: "Developers", href: "/developers" },
   { label: "Company", href: "/company" },
   { label: "Contact", href: "/contact" },
 ];

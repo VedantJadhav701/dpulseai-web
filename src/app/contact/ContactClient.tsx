@@ -1,14 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Mail, MapPin, Clock } from "lucide-react";
 
-const CONTACT_EMAIL = "vedantjadhav1414@gmail.com";
+const CONTACT_EMAIL = "info@dpulsai.com";
 
 export default function ContactClient() {
   const [formState, setFormState] = useState<'idle' | 'loading' | 'success' | 'mailto' | 'error'>('idle');
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Arriving from a product card (/contact?topic=Name): pre-select "Product demo" and pre-fill the message
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get("topic");
+    const form = formRef.current;
+    if (!topic || !form) return;
+    const subject = form.elements.namedItem("subject") as HTMLSelectElement | null;
+    const message = form.elements.namedItem("message") as HTMLTextAreaElement | null;
+    if (subject) subject.value = "demo";
+    if (message && !message.value) message.value = `Hi, I'd like to know more about ${topic} and see a demo.`;
+  }, []);
 
   // Messages are delivered through Formspree when NEXT_PUBLIC_FORMSPREE_ID is set
   // (create a free form at formspree.io, then add the ID as an env variable on the host).
@@ -79,7 +91,7 @@ export default function ContactClient() {
                 <button onClick={() => setFormState('idle')} className="text-gold font-bold hover:underline font-sans">Send another message</button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="bg-white text-[#111] [color-scheme:light] p-8 md:p-12 rounded-xl border border-gray-mid shadow-sm space-y-6">
+              <form ref={formRef} onSubmit={handleSubmit} className="bg-white text-[#111] [color-scheme:light] p-8 md:p-12 rounded-xl border border-gray-mid shadow-sm space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">First Name *</label>
@@ -111,15 +123,13 @@ export default function ContactClient() {
                     <label className="block font-sans text-[13px] font-bold text-text-black mb-2">Subject *</label>
                     <select required name="subject" className="w-full text-[#111] placeholder:text-gray-400 border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-gold font-sans bg-white">
                       <option className="bg-white text-[#111]" value="">Select a topic...</option>
-                      <option className="bg-white text-[#111]" value="general">General Enterprise Inquiry</option>
-                      <option className="bg-white text-[#111]" value="robotics-brain">Robotics Brain (VLM & VLA Development)</option>
-                      <option className="bg-white text-[#111]" value="agriculture-ai">Agriculture Physical AI & Field Robotics</option>
-                      <option className="bg-white text-[#111]" value="healthcare-bot">Healthcare Bot</option>
-                      <option className="bg-white text-[#111]" value="erms">ERMS (Retirement Management System)</option>
-                      <option className="bg-white text-[#111]" value="e-estimate">E-Estimate System</option>
-                      <option className="bg-white text-[#111]" value="custom-software">Custom AI Software Development</option>
-                      <option className="bg-white text-[#111]" value="partnership">Strategic Partnership Opportunity</option>
-                      <option className="bg-white text-[#111]" value="careers">Careers & Research Internship</option>
+                      <option className="bg-white text-[#111]" value="demo">Product demo</option>
+                      <option className="bg-white text-[#111]" value="physical-ai">Physical AI & Robots</option>
+                      <option className="bg-white text-[#111]" value="ai-solutions">AI Solutions (RAG, Gen AI, Agentic AI)</option>
+                      <option className="bg-white text-[#111]" value="government">Government projects</option>
+                      <option className="bg-white text-[#111]" value="partnership">Partnership</option>
+                      <option className="bg-white text-[#111]" value="internship">Internship</option>
+                      <option className="bg-white text-[#111]" value="general">General enquiry</option>
                     </select>
                   </div>
                 </div>
@@ -153,8 +163,7 @@ export default function ContactClient() {
                   </div>
                   <div>
                     <div className="font-sans font-bold text-[13px] text-text-muted uppercase tracking-wider mb-1">Email</div>
-                    <a href="mailto:vedantjadhav1414@gmail.com" className="font-sans text-[16px] text-text-black hover:text-gold transition-colors font-medium block">vedantjadhav1414@gmail.com</a>
-                    <a href="mailto:vedantjadhav1414@gmail.com" className="font-sans text-[14px] text-text-mid hover:text-gold transition-colors">vedantjadhav1414@gmail.com</a>
+                    <a href="mailto:info@dpulsai.com" className="font-sans text-[16px] text-text-black hover:text-gold transition-colors font-medium block">info@dpulsai.com</a>
                   </div>
                 </div>
 
@@ -176,7 +185,7 @@ export default function ContactClient() {
                     <div className="font-sans font-bold text-[13px] text-text-muted uppercase tracking-wider mb-1">Headquarters</div>
                     <p className="font-sans text-[15px] text-text-black font-medium leading-relaxed">
                       DPULSE AI PRIVATE LIMITED<br />
-                      SHUBHAM APT., FLAT NO.6 B, SR. NO. 23, BANER, Baner Gaon, Haveli, Pune- 411045, Maharashtra, India
+                      Baner, Pune 411045, Maharashtra, India
                     </p>
                   </div>
                 </div>

@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-import { ProductCard } from "@/components/ProductCard";
-import { PaperList } from "@/components/PaperList";
 import { Marquee } from "@/components/home/Marquee";
 import { PillarStack } from "@/components/home/PillarStack";
 import { VideoReveal } from "@/components/home/VideoReveal";
@@ -13,19 +11,29 @@ import { Stats } from "@/components/home/Stats";
 import { ScrubText } from "@/components/home/ScrubText";
 import { pillars } from "@/content/products";
 import { papers } from "@/content/papers";
+import { siteConfig } from "@/content/site";
 
+// The homepage only carries what isn't on other pages: products live on /products, papers on /research.
 const allProducts = pillars.flatMap((p) => p.groups.flatMap((g) => g.products));
-// Products with a live link (Vidya has its own "Built for India" panel below)
-const liveProducts = allProducts.filter((p) => p.url && p.name !== "Vidya");
+const delivered = allProducts.filter((p) => p.status === "Deployed" || p.status === "Delivered").length;
+const challenges = allProducts.filter((p) => p.status === "Participated").length;
 
-function Heading({ eyebrow, children, action }: { eyebrow: string; children: React.ReactNode; action?: React.ReactNode }) {
+const capabilities = [
+  "Physical AI",
+  "Agriculture robots",
+  "Manufacturing",
+  "Logistics",
+  "Government systems",
+  "Custom RAG",
+  "Agentic AI",
+  `${siteConfig.languages} Indian languages`,
+];
+
+function Heading({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
   return (
-    <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-      <div className="max-w-2xl">
-        <p className="label">{eyebrow}</p>
-        <h2 className="mt-3 text-4xl sm:text-6xl font-medium tracking-[-0.035em] leading-[1.02] text-[#071330]">{children}</h2>
-      </div>
-      {action}
+    <div data-reveal className="max-w-2xl">
+      <p className="label">{eyebrow}</p>
+      <h2 className="mt-3 text-4xl sm:text-6xl font-medium tracking-[-0.035em] leading-[1.02] text-[#071330]">{children}</h2>
     </div>
   );
 }
@@ -37,7 +45,7 @@ export default function Home() {
       <main>
         <Hero />
 
-        <Marquee items={allProducts.map((p) => p.name)} />
+        <Marquee items={capabilities} />
 
         <PillarStack />
 
@@ -49,47 +57,23 @@ export default function Home() {
         <section className="py-24 sm:py-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <Heading eyebrow="At a glance">
-              Small team. <span className="font-accent italic font-normal text-[#1f4fd1]">Real</span> products.
+              Small team. <span className="font-accent italic font-normal text-[#1f4fd1]">Real</span> deployments.
             </Heading>
             <div className="mt-14">
               <Stats
                 items={[
-                  { value: allProducts.length, label: "Products & projects" },
-                  { value: pillars.length, label: "Focus areas" },
+                  { value: delivered, label: "Projects deployed & delivered" },
+                  { value: challenges, label: "National AI challenges" },
                   { value: papers.length, label: "Research papers" },
-                  { value: 11, label: "Indian languages in Vidya" },
+                  { value: siteConfig.languages, label: "Indian languages supported" },
                 ]}
               />
             </div>
           </div>
         </section>
 
-        {/* Live products */}
-        <section className="relative py-24 sm:py-32 bg-[#f5f7fc] overflow-hidden">
-          <div aria-hidden className="absolute inset-0 dot-grid-light [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-            <Heading
-              eyebrow="Products"
-              action={
-                <Link href="/products" className="btn btn-outline self-start sm:self-auto">
-                  All products <ArrowRight className="w-4 h-4" />
-                </Link>
-              }
-            >
-              Try what we&apos;ve <span className="font-accent italic font-normal text-[#1f4fd1]">built.</span>
-            </Heading>
-            <div data-reveal-stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {liveProducts.map((p) => (
-                <div key={p.name} className="h-full">
-                  <ProductCard product={p} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Built for India */}
-        <section className="py-24 sm:py-32">
+        <section className="pb-24 sm:pb-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div
               data-reveal
@@ -102,37 +86,19 @@ export default function Home() {
                     🇮🇳 Built for India
                   </span>
                   <h2 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.035em] leading-[1.03]">
-                    Every student, in <span className="font-accent italic font-normal text-[#9cc2ff]">their own</span> language.
+                    AI that speaks <span className="font-accent italic font-normal text-[#9cc2ff]">{siteConfig.languages} Indian</span> languages.
                   </h2>
                   <p className="mt-5 text-white/65 max-w-lg text-lg">
-                    Vidya is a multilingual NCERT learning companion with step-by-step answers in 11 Indian languages.
+                    From government chatbots to learning companions, our AI works in the language people actually use —
+                    from Marathi and Hindi to the rest of India.
                   </p>
                 </div>
                 <div className="md:justify-self-end">
-                  <a href="https://vidya-edu.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn btn-light">
-                    Try Vidya <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                  <Link href="/contact" className="btn btn-light">
+                    Talk to us <ArrowUpRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Research */}
-        <section className="pb-24 sm:pb-32">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <Heading
-              eyebrow="Research"
-              action={
-                <Link href="/research" className="btn btn-outline self-start sm:self-auto">
-                  All research <ArrowRight className="w-4 h-4" />
-                </Link>
-              }
-            >
-              Latest <span className="font-accent italic font-normal text-[#1f4fd1]">papers.</span>
-            </Heading>
-            <div className="mt-12">
-              <PaperList papers={papers.slice(0, 3)} showSummary={false} />
             </div>
           </div>
         </section>
@@ -150,7 +116,7 @@ export default function Home() {
                 Talk to us <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link href="/products" className="btn btn-glass">
-                See all products
+                See our products
               </Link>
             </div>
           </div>

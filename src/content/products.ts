@@ -1,15 +1,24 @@
 /**
- * Everything shown on /products and the homepage.
- * To add a product: add an entry to the right group below. `url` is optional (opens in a new tab).
+ * Everything shown on /products (client-facing) and /developers (internal projects & POCs).
+ *
+ * To add a product: add an entry to the right group below.
+ * To add a demo video: put the file in /public/videos and set `demo: "/videos/your-file.mp4"`
+ * (optional `demoPoster` for its thumbnail). A "Watch demo" button then appears on the card.
  */
-export type ProductStatus = "Live" | "In development" | "Delivered";
+export type ProductStatus = "Deployed" | "Delivered" | "Participated" | "In development" | "POC";
 
 export interface Product {
   name: string;
   line: string;
-  status: ProductStatus;
-  url?: string;
+  status?: ProductStatus;
+  /** Shown under the status, e.g. a client or programme */
+  client?: string;
   badge?: string;
+  /** Demo video path in /public (optional) */
+  demo?: string;
+  demoPoster?: string;
+  /** External link — used for internal projects on /developers only */
+  url?: string;
 }
 
 export interface ProductGroup {
@@ -22,6 +31,8 @@ export interface Pillar {
   number: string;
   title: string;
   summary: string;
+  /** Short tags shown on the homepage pillar cards (not product names) */
+  tags: string[];
   groups: ProductGroup[];
 }
 
@@ -31,6 +42,7 @@ export const pillars: Pillar[] = [
     number: "01",
     title: "Physical AI",
     summary: "Complete robots — hardware and the AI brain that drives them.",
+    tags: ["Agriculture", "Manufacturing", "Logistics", "On-device AI"],
     groups: [
       {
         title: "Robots & robotics brain",
@@ -46,26 +58,21 @@ export const pillars: Pillar[] = [
     id: "ai-solutions",
     number: "02",
     title: "AI Solutions",
-    summary: "Generative, agentic and machine-learning products for teams and organisations.",
+    summary: "Generative and agentic AI built on your own data, for teams and organisations.",
+    tags: ["Gen AI & Data Science", "Agentic AI", "RAG", "11 Indian languages"],
     groups: [
       {
         title: "Gen AI & Data Science",
         products: [
-          { name: "SLM Studio", line: "Turn your own data into a small language model that runs on your own computers.", status: "Live", url: "https://slm-studio.vercel.app/" },
-          { name: "Vidya", line: "Multilingual NCERT learning companion for Indian students, in 11 Indian languages.", status: "Live", url: "https://vidya-edu.vercel.app/", badge: "Made for India" },
+          { name: "Custom RAG Solutions", line: "Assistants that answer from an organisation's own documents and data, with sources.", status: "Delivered" },
+          { name: "AI Analytical Bot", line: "Ask questions of your data in plain language and get answers, tables and charts.", status: "Delivered" },
+          { name: "Vidya", line: "Multilingual NCERT learning companion for Indian students, in 11 Indian languages.", badge: "Made for India" },
         ],
       },
       {
         title: "Agentic AI",
         products: [
-          { name: "OpenDot-local", line: "Private, open-source AI coworkers that browse, read PDFs and run tasks on your laptop.", status: "Live", url: "https://opendot-local.vercel.app/" },
-        ],
-      },
-      {
-        title: "ML / DL Solutions",
-        products: [
-          { name: "AutoStack", line: "Production ML platform with drift detection, SHAP explainability and adaptive pipelines.", status: "Live", url: "https://autostack-ai.vercel.app/" },
-          { name: "Demand AI", line: "Explainable demand forecasting across products and stores, from your sales data.", status: "Live", url: "https://demand-ai.vercel.app/" },
+          { name: "Research Bot", line: "An AI agent that searches, reads and summarises research for your team." },
         ],
       },
     ],
@@ -74,16 +81,44 @@ export const pillars: Pillar[] = [
     id: "government",
     number: "03",
     title: "Government",
-    summary: "Digital systems delivered for public-sector departments.",
+    summary: "Digital systems and AI deployed for government, and national AI challenges we took part in.",
+    tags: ["Deployed", "Delivered", "National AI challenges"],
     groups: [
       {
-        title: "Delivered projects",
+        title: "Deployed & delivered",
         products: [
-          { name: "Healthcare Bot", line: "Medical AI assistant that helps citizens understand their health and supports healthcare staff, 24/7.", status: "Delivered" },
-          { name: "ERMS", line: "Employee Retirement Management System — tenure, eligibility, pension and gratuity in one place.", status: "Delivered" },
-          { name: "E-Estimate System", line: "Digital measurement book and estimate ledger with automated calculations and validation.", status: "Delivered" },
+          {
+            name: "ERMS",
+            client: "District-level government body, Maharashtra",
+            line: "Employee Retirement Management System, deployed for Zilla Parishad Chandrapur — retirement tracking, pay commission, group insurance and file movement in one place, in Marathi and English.",
+            status: "Deployed",
+          },
+          {
+            name: "E-Estimate & Measurement Book",
+            client: "District-level government body, Maharashtra",
+            line: "Digital estimates and measurement book with automated calculations, on the same integrated apps platform.",
+            status: "Deployed",
+          },
+          { name: "WhatsApp Government Chatbot", line: "Citizen-facing chatbot integrated with WhatsApp to answer queries and share information.", status: "Delivered" },
+          { name: "Medical Bot", line: "Healthcare AI assistant that helps citizens understand their health and supports healthcare staff, 24/7.", status: "Delivered" },
+        ],
+      },
+      {
+        title: "National AI challenges",
+        products: [
+          { name: "Survey AI", client: "Ministry of Finance", line: "AI for faster, more accurate economic surveys — built for a Ministry of Finance challenge.", status: "Participated" },
+          { name: "MoSPI AI Project", client: "Ministry of Statistics & Programme Implementation", line: "AI solution built for a MoSPI challenge on official statistics.", status: "Participated" },
         ],
       },
     ],
   },
+];
+
+/** Internal projects & proofs of concept — shown on /developers */
+export const internalProjects: Product[] = [
+  { name: "SLM Studio", line: "Turn your own data into a small language model that runs on your own computers.", status: "POC", url: "https://slm-studio.vercel.app/" },
+  { name: "OpenDot-local", line: "Private, open-source AI coworkers that browse, read PDFs and run tasks on your laptop.", status: "POC", url: "https://opendot-local.vercel.app/" },
+  { name: "AutoStack", line: "Production ML platform with drift detection, SHAP explainability and adaptive pipelines.", status: "POC", url: "https://autostack-ai.vercel.app/" },
+  { name: "Demand AI", line: "Explainable demand forecasting across products and stores, from your sales data.", status: "POC", url: "https://demand-ai.vercel.app/" },
+  { name: "Vidya", line: "Multilingual NCERT learning companion in 11 Indian languages.", status: "POC", url: "https://vidya-edu.vercel.app/", badge: "Made for India" },
 ];

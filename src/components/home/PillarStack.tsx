@@ -51,7 +51,7 @@ export function PillarStack() {
         <div ref={root} className="mt-16 space-y-[18vh] pb-[6vh]">
           {pillars.map((p, i) => {
             const { icon: Icon, bg, glow } = look[p.id];
-            const names = p.groups.flatMap((g) => g.products.map((x) => x.name));
+            const names = p.tags;
             return (
               <article
                 key={p.id}

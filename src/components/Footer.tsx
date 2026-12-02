@@ -17,7 +17,8 @@ const columns = [
     links: [
       { label: "About", href: "/company" },
       { label: "Research", href: "/research" },
-      { label: "Careers", href: "/company#careers" },
+      { label: "Developers", href: "/developers" },
+      { label: "Internships", href: "/company#careers" },
       { label: "Contact", href: "/contact" },
     ],
   },

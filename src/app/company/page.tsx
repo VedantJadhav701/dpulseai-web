@@ -33,16 +33,35 @@ export default function CompanyPage() {
                 {siteConfig.legalName} is based in Pune. We build physical AI robots — the hardware and the AI brain
                 that drives them — alongside practical AI products for organisations and government.
               </p>
-              <p>We keep our work open: our products are live to try, and our research is published openly.</p>
+              <p>
+                Our AI works in {siteConfig.languages} Indian languages, so the people using it can work in the language they
+                know best.
+              </p>
             </div>
+          </div>
+        </section>
+
+        {/* Vision & Mission */}
+        <section className="pb-16 sm:pb-24">
+          <div data-reveal-stagger className="max-w-6xl mx-auto px-4 sm:px-6 grid gap-5 md:grid-cols-2">
+            {[
+              { label: "Vision", text: siteConfig.vision },
+              { label: "Mission", text: siteConfig.mission },
+            ].map((v) => (
+              <div key={v.label} className="noise relative overflow-hidden rounded-2xl bg-[#071330] text-white p-8 sm:p-10">
+                <div aria-hidden className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(110,168,255,0.3),transparent_65%)]" />
+                <p className="relative z-10 label !text-[#9cc2ff]">{v.label}</p>
+                <p className="relative z-10 mt-5 text-xl sm:text-2xl leading-snug tracking-[-0.02em]">{v.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* Careers */}
         <section id="careers" className="scroll-mt-20 py-16 sm:py-24 bg-[#f5f7fc]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[#071330]">Careers</h2>
-            <p className="mt-3 text-[#51607a]">We&apos;re hiring. Send your CV to apply.</p>
+            <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[#071330]">Internships</h2>
+            <p className="mt-3 text-[#51607a]">We&apos;re hiring interns. Send your CV and a link to your work to apply.</p>
             <ul data-reveal-stagger className="mt-10 divide-y divide-[#e3e8f2] border-y border-[#e3e8f2]">
               {careersData.map((job) => (
                 <li key={job.title}>
