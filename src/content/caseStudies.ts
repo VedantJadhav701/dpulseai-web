@@ -8,6 +8,8 @@ export interface CaseStudy {
   label: string;
   title: string;
   summary: string;
+  /** Recognition shown as a prominent badge */
+  award?: string;
   highlights: string[];
   workflowTitle: string;
   workflow: { title: string; text: string }[];
@@ -18,10 +20,12 @@ export const caseStudies: Record<string, CaseStudy> = {
   "zp-chandrapur": {
     id: "zp-chandrapur",
     label: "Deployed · Zilla Parishad Chandrapur",
-    title: "Integrated Apps Platform for a district government",
+    title: "E-governance applications for a district government",
     summary:
-      "One secure platform where district staff sign in once and open the applications their role allows — four applications for employee retirement, engineering estimates, field inspections and PESA funds, two of them with companion mobile apps. Built and deployed by DPULSE AI, with on-site training for staff.",
+      "Developed to digitise e-governance at Zilla Parishad Chandrapur: one secure platform where staff sign in once and open the applications their role allows — four applications for employee retirement, engineering estimates, field inspections and PESA funds, two of them with companion mobile apps. Built and deployed by DPULSE AI, with on-site training for staff.",
+    award: "Secured 2nd rank in the Nagpur region for the development and implementation of these e-governance applications",
     highlights: [
+      "2nd rank · Nagpur region",
       "4 applications on one platform",
       "2 with mobile apps (FIMS, PESA)",
       "Role-based access for clerks & officers",

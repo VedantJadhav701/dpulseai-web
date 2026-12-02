@@ -54,6 +54,10 @@ export const metadata: Metadata = {
     "Indian language AI",
   ],
   alternates: { canonical: "/" },
+  // Optional Search Console HTML-tag verification (set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION on the host)
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   robots: isPreviewHost ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: {
     siteName: "DPULSE AI",

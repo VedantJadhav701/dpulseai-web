@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Globe, Smartphone } from "lucide-react";
+import { ArrowRight, Globe, Smartphone, Trophy } from "lucide-react";
 import type { ProductGroup } from "@/content/products";
 import { caseStudies } from "@/content/caseStudies";
 import { GallerySlideshow } from "@/components/GallerySlideshow";
@@ -20,6 +20,14 @@ export function GovCaseStudy({ group }: { group: ProductGroup }) {
         </span>
         <h3 className="mt-5 text-3xl sm:text-4xl font-medium tracking-[-0.035em] text-[#071330] max-w-3xl">{cs.title}</h3>
         <p className="mt-4 text-lg text-[#51607a] leading-relaxed max-w-3xl">{cs.summary}</p>
+        {cs.award && (
+          <div className="mt-6 flex items-start gap-3 rounded-xl bg-amber-50 px-4 py-3.5 ring-1 ring-amber-500/25 max-w-3xl">
+            <span className="shrink-0 w-9 h-9 rounded-full bg-amber-400/90 text-white flex items-center justify-center">
+              <Trophy className="w-4.5 h-4.5" />
+            </span>
+            <p className="text-[15px] font-medium text-amber-900 leading-snug pt-1">{cs.award}</p>
+          </div>
+        )}
         <ul className="mt-6 flex flex-wrap gap-2">
           {cs.highlights.map((h) => (
             <li key={h} className="px-3.5 py-1.5 rounded-full bg-[#f5f7fc] text-sm text-[#071330] shadow-[inset_0_0_0_1px_#e3e8f2]">
@@ -64,7 +72,7 @@ export function GovCaseStudy({ group }: { group: ProductGroup }) {
             ))}
           </ul>
           <Link
-            href={`/contact?topic=${encodeURIComponent("Integrated Apps Platform for government")}`}
+            href={`/contact?topic=${encodeURIComponent("E-governance applications")}`}
             className="mt-6 btn btn-dark"
           >
             Talk to us about this <ArrowRight className="w-4 h-4" />

@@ -90,7 +90,7 @@ export const pillars: Pillar[] = [
     tags: ["Deployed", "Delivered", "National AI challenges"],
     groups: [
       {
-        title: "Integrated Apps Platform — Zilla Parishad Chandrapur",
+        title: "E-governance Applications — Zilla Parishad Chandrapur",
         caseStudy: "zp-chandrapur",
         products: [
           {
