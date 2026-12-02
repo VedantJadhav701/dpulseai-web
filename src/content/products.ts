@@ -19,11 +19,15 @@ export interface Product {
   demoPoster?: string;
   /** External link — used for internal projects on /developers only */
   url?: string;
+  /** e.g. ["Website", "Mobile app"] */
+  platforms?: string[];
 }
 
 export interface ProductGroup {
   title: string;
   products: Product[];
+  /** Render this group as the featured case study (see src/content/caseStudies.ts) instead of cards */
+  caseStudy?: string;
 }
 
 export interface Pillar {
@@ -66,6 +70,7 @@ export const pillars: Pillar[] = [
         products: [
           { name: "Custom RAG Solutions", line: "Assistants that answer from an organisation's own documents and data, with sources.", status: "Delivered" },
           { name: "AI Analytical Bot", line: "Ask questions of your data in plain language and get answers, tables and charts.", status: "Delivered" },
+          { name: "Medical Bot", line: "Healthcare AI assistant that helps people understand their health and supports healthcare staff, 24/7.", status: "Delivered" },
           { name: "Vidya", line: "Multilingual NCERT learning companion for Indian students, in 11 Indian languages.", badge: "Made for India" },
         ],
       },
@@ -85,22 +90,43 @@ export const pillars: Pillar[] = [
     tags: ["Deployed", "Delivered", "National AI challenges"],
     groups: [
       {
-        title: "Deployed & delivered",
+        title: "Integrated Apps Platform — Zilla Parishad Chandrapur",
+        caseStudy: "zp-chandrapur",
         products: [
           {
             name: "ERMS",
             client: "District-level government body, Maharashtra",
-            line: "Employee Retirement Management System, deployed for Zilla Parishad Chandrapur — retirement tracking, pay commission, group insurance and file movement in one place, in Marathi and English.",
+            line: "Employee Retirement Management System — retirement tracking, pay commission, group insurance and file movement.",
             status: "Deployed",
+            platforms: ["Website"],
           },
           {
             name: "E-Estimate & Measurement Book",
             client: "District-level government body, Maharashtra",
-            line: "Digital estimates and measurement book with automated calculations, on the same integrated apps platform.",
+            line: "Prepare, manage and track project estimates, measurement books and completion reports.",
             status: "Deployed",
+            platforms: ["Website"],
           },
+          {
+            name: "FIMS",
+            client: "District-level government body, Maharashtra",
+            line: "Field Inspection Management System — field inspections with photo documentation.",
+            status: "Deployed",
+            platforms: ["Website", "Mobile app"],
+          },
+          {
+            name: "PESA",
+            client: "District-level government body, Maharashtra",
+            line: "PESA 5% Fund Management System — track and manage how gram panchayats use PESA funds.",
+            status: "Deployed",
+            platforms: ["Website", "Mobile app"],
+          },
+        ],
+      },
+      {
+        title: "Deployed & delivered",
+        products: [
           { name: "WhatsApp Government Chatbot", line: "Citizen-facing chatbot integrated with WhatsApp to answer queries and share information.", status: "Delivered" },
-          { name: "Medical Bot", line: "Healthcare AI assistant that helps citizens understand their health and supports healthcare staff, 24/7.", status: "Delivered" },
         ],
       },
       {

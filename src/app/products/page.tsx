@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
+import { GovCaseStudy } from "@/components/GovCaseStudy";
 import { pillars } from "@/content/products";
 import { JsonLd, orgRef } from "@/components/seo/JsonLd";
 
@@ -63,25 +64,41 @@ export default function ProductsPage() {
                 <p className="mt-4 text-lg text-[#51607a] max-w-xl">{p.summary}</p>
               </div>
 
-              {p.groups.length > 1 && (
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {p.groups.map((g) => (
-                    <li key={g.title} className="px-4 py-2 rounded-full bg-white text-sm text-[#071330] shadow-[inset_0_0_0_1px_#d5ddeb]">
-                      {g.title}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {(() => {
+                // Groups flagged as a case study render as a featured block; the rest as cards
+                const studies = p.groups.filter((g) => g.caseStudy);
+                const cards = p.groups.filter((g) => !g.caseStudy);
+                return (
+                  <>
+                    {cards.length > 1 && (
+                      <ul className="mt-6 flex flex-wrap gap-2">
+                        {cards.map((g) => (
+                          <li key={g.title} className="px-4 py-2 rounded-full bg-white text-sm text-[#071330] shadow-[inset_0_0_0_1px_#d5ddeb]">
+                            {g.title}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
-              <div data-reveal-stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {p.groups.flatMap((g) =>
-                  g.products.map((prod) => (
-                    <div key={prod.name} className="h-full">
-                      <ProductCard product={prod} category={p.groups.length > 1 ? g.title : undefined} />
+                    {studies.map((g) => (
+                      <div key={g.title} className="mt-10">
+                        <p className="mb-4 text-[11px] uppercase tracking-[0.18em] text-[#51607a]">Deployed &amp; delivered</p>
+                        <GovCaseStudy group={g} />
+                      </div>
+                    ))}
+
+                    <div data-reveal-stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                      {cards.flatMap((g) =>
+                        g.products.map((prod) => (
+                          <div key={prod.name} className="h-full">
+                            <ProductCard product={prod} category={cards.length > 1 ? g.title : undefined} />
+                          </div>
+                        )),
+                      )}
                     </div>
-                  )),
-                )}
-              </div>
+                  </>
+                );
+              })()}
             </div>
           </section>
         ))}
