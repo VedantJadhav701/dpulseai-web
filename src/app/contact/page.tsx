@@ -4,8 +4,9 @@ import Footer from "@/sections/Footer";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Dpulseai",
-  description: "Get in touch with Dpulseai. Book a free consultation, request a demo, or ask about our AI solutions for your industry.",
+  title: "Contact Us — Request a Demo",
+  description: "Contact DPULSE AI in Pune, India. Request a demo of our robots, AI solutions or government systems: info@dpulsai.com.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

@@ -4,8 +4,9 @@ import Footer from "@/sections/Footer";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | DPULSE AI PRIVATE LIMITED",
+  title: "Terms of Service",
   description: "Terms and conditions governing the use of DPULSE AI software platforms, models, and technical services.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

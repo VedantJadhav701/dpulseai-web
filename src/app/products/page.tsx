@@ -4,15 +4,31 @@ import PageHero from "@/components/PageHero";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { pillars } from "@/content/products";
+import { JsonLd, orgRef } from "@/components/seo/JsonLd";
+
+const productsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "DPULSE AI products and projects",
+  itemListElement: pillars
+    .flatMap((p) => p.groups.flatMap((g) => g.products.map((x) => ({ ...x, category: p.title }))))
+    .map((x, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: { "@type": "Service", name: x.name, description: x.line, category: x.category, provider: orgRef },
+    })),
+};
 
 export const metadata: Metadata = {
-  title: "Products | DPULSE AI",
-  description: "Physical AI robots, AI solutions (Gen AI, agentic AI, ML/DL) and government projects by DPULSE AI.",
+  title: "Physical AI Robots, AI Solutions & Government Projects",
+  description: "Agricultural and industrial robots, custom RAG and AI analytical bots, and AI systems deployed for government in India — by DPULSE AI, Pune.",
+  alternates: { canonical: "/products" },
 };
 
 export default function ProductsPage() {
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd data={productsJsonLd} />
       <Navbar />
       <main>
         <PageHero

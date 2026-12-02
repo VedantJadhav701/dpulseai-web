@@ -3,6 +3,7 @@ import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import { JsonLd, organizationJsonLd } from "@/components/seo/JsonLd";
 
 // Clean grotesque for UI and headings
 const interTight = Inter_Tight({
@@ -26,17 +27,46 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+// Only the production build (dpulsai.com, on Netlify) may be indexed. Preview copies (e.g. Vercel) are noindex,
+// so Google doesn't see duplicate sites competing with the real one.
+const isPreviewHost = Boolean(process.env.VERCEL);
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://dpulsai.com"),
-  title: "DPULSE AI · Physical AI Robots, Built End to End",
+  title: {
+    default: "DPULSE AI — Physical AI, Robotics & AI Solutions | Pune, India",
+    template: "%s | DPULSE AI",
+  },
   description:
-    "DPULSE AI is an AI startup from India building physical AI robots, AI solutions, and digital systems for government.",
-  keywords: ["Physical AI", "Robotics", "Gen AI", "Agentic AI", "Dpulse AI", "AI Startup India", "Government AI"],
+    "DPULSE AI is an AI startup from Pune, India building physical AI robots, custom AI solutions (RAG, Gen AI, agentic AI) and digital systems for government. AI in 11 Indian languages.",
+  applicationName: "DPULSE AI",
+  keywords: [
+    "DPULSE AI",
+    "Dpulse AI",
+    "dpulsai",
+    "Physical AI",
+    "robotics company India",
+    "agricultural robot",
+    "AI startup Pune",
+    "custom RAG solutions",
+    "agentic AI",
+    "government AI solutions India",
+    "Indian language AI",
+  ],
+  alternates: { canonical: "/" },
+  robots: isPreviewHost ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: {
-    title: "DPULSE AI · Physical AI Robots, Built End to End",
-    description: "Physical AI robots, AI solutions and government systems — built in India.",
+    siteName: "DPULSE AI",
+    title: "DPULSE AI — Physical AI, Robotics & AI Solutions",
+    description: "Robots, AI solutions and government systems — built in Pune, India.",
+    url: "https://dpulsai.com",
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DPULSE AI — Physical AI, Robotics & AI Solutions",
+    description: "Robots, AI solutions and government systems — built in Pune, India.",
   },
 };
 
@@ -46,10 +76,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body
         className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased bg-white text-[#071330] selection:bg-[#6ea8ff] selection:text-[#071330]`}
       >
+        <JsonLd data={organizationJsonLd} />
         <SmoothScroll />
         {children}
       </body>

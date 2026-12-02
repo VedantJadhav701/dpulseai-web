@@ -8,8 +8,9 @@ import { careersData } from "@/data/siteData";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Company | DPULSE AI",
-  description: "DPULSE AI is an AI startup from Pune, India, building physical AI robots and practical AI products.",
+  title: "About Us — AI & Robotics Startup in Pune",
+  description: "DPULSE AI is an AI and robotics startup from Pune, India. Our vision, mission, internships and contact details.",
+  alternates: { canonical: "/company" },
 };
 
 export default function CompanyPage() {

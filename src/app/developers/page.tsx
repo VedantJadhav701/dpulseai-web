@@ -6,8 +6,9 @@ import { ProductCard } from "@/components/ProductCard";
 import { internalProjects } from "@/content/products";
 
 export const metadata: Metadata = {
-  title: "Developers | DPULSE AI",
-  description: "Internal projects and proofs of concept from the DPULSE AI team — open to explore.",
+  title: "Developers — Internal Projects & Proofs of Concept",
+  description: "Open internal projects from DPULSE AI: SLM Studio, OpenDot-local, AutoStack, Demand AI and Vidya.",
+  alternates: { canonical: "/developers" },
 };
 
 export default function DevelopersPage() {
