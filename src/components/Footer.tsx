@@ -15,6 +15,7 @@ const columns = [
   {
     title: "Company",
     links: [
+      { label: "Home", href: "/" },
       { label: "About", href: "/company" },
       { label: "Research", href: "/research" },
       { label: "Developers", href: "/developers" },
@@ -35,7 +36,9 @@ export function Footer() {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-8">
         <div className="grid gap-12 md:grid-cols-[1.4fr_2fr]">
           <div>
-            <Image src="/logo-white.png" alt="DPULSE AI" width={919} height={326} className="h-9 w-auto" />
+            <Link href="/" aria-label="DPULSE AI home" className="inline-block">
+              <Image src="/logo-white.png" alt="DPULSE AI" width={919} height={326} className="h-9 w-auto" />
+            </Link>
             <p className="mt-5 text-lg text-white max-w-xs leading-snug tracking-[-0.02em]">
               We build the robots, <span className="font-accent italic text-[#9cc2ff]">and the minds</span> inside them.
             </p>

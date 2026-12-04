@@ -8,6 +8,7 @@ import { X, ArrowUpRight, ChevronRight } from "lucide-react";
 import { papers, formatPaperDate } from "@/content/papers";
 
 const links = [
+  { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
   { label: "Government", href: "/products#government" },
   { label: "Research", href: "/research" },
@@ -137,7 +138,9 @@ export default function Navbar() {
         >
           <div className="p-6 sm:p-8">
             <div className="flex items-center justify-between">
-              <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} className="h-8 w-auto" />
+              <Link href="/" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} aria-label="DPULSE AI home">
+                <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} className="h-8 w-auto" />
+              </Link>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
