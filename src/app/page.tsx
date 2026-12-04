@@ -9,6 +9,7 @@ import { VideoReveal } from "@/components/home/VideoReveal";
 import { DomainsSection } from "@/components/home/DomainsSection";
 import { Stats } from "@/components/home/Stats";
 import { ScrubText } from "@/components/home/ScrubText";
+import { VidyaBenchmarks } from "@/components/home/VidyaBenchmarks";
 import { pillars } from "@/content/products";
 import { papers } from "@/content/papers";
 import { siteConfig } from "@/content/site";
@@ -107,6 +108,9 @@ export default function Home() {
                   </a>
                 </div>
               </div>
+            </div>
+            <div data-reveal>
+              <VidyaBenchmarks />
             </div>
           </div>
         </section>
