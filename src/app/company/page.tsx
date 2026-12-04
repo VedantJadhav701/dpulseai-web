@@ -21,7 +21,7 @@ export default function CompanyPage() {
       <Navbar />
       <main>
         <PageHero
-          label="Company"
+          label="About us"
           headline={<>An AI startup <span className="font-accent italic font-normal text-[#1f4fd1]">from India.</span></>}
         />
 

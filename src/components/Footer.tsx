@@ -9,14 +9,14 @@ const columns = [
     links: [
       { label: "Physical AI", href: "/products#physical-ai" },
       { label: "AI Solutions", href: "/products#ai-solutions" },
-      { label: "Government", href: "/products#government" },
+      { label: "Government projects", href: "/products#government" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "Home", href: "/" },
-      { label: "About", href: "/company" },
+      { label: "About us", href: "/company" },
       { label: "Research", href: "/research" },
       { label: "Developers", href: "/developers" },
       { label: "Internships", href: "/company#careers" },

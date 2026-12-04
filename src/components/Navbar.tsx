@@ -10,15 +10,16 @@ import { papers, formatPaperDate } from "@/content/papers";
 const links = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Government", href: "/products#government" },
+  { label: "Government projects", href: "/products#government" },
   { label: "Research", href: "/research" },
   { label: "Developers", href: "/developers" },
-  { label: "Company", href: "/company" },
+  { label: "About us", href: "/company" },
   { label: "Contact", href: "/contact" },
 ];
 
 const pageTitle = (path: string | null) => {
   if (!path || path === "/") return "Home";
+  if (path.startsWith("/company")) return "About us";
   const seg = path.split("/")[1];
   return seg.charAt(0).toUpperCase() + seg.slice(1);
 };
@@ -136,10 +137,10 @@ export default function Navbar() {
           aria-label="Site menu"
           aria-hidden={!open}
         >
-          <div className="p-6 sm:p-8">
+          <div className="p-5 sm:p-8">
             <div className="flex items-center justify-between">
               <Link href="/" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} aria-label="DPULSE AI home">
-                <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} className="h-8 w-auto" />
+                <Image src="/logo-dark.png" alt="DPULSE AI" width={919} height={326} className="h-7 sm:h-8 w-auto" />
               </Link>
               <button
                 onClick={() => setOpen(false)}
@@ -150,7 +151,7 @@ export default function Navbar() {
               </button>
             </div>
 
-            <div className="mt-6 grid gap-8 md:grid-cols-[1fr_1.05fr]">
+            <div className="mt-4 md:mt-6 grid gap-5 md:gap-8 md:grid-cols-[1fr_1.05fr]">
               <ol className="space-y-1">
                 {links.map((l, i) => (
                   <li key={l.href}>
@@ -161,7 +162,7 @@ export default function Navbar() {
                       className="group flex items-baseline gap-4 py-0.5"
                     >
                       <span className="font-mono text-xs text-[#8a97ad] w-5">0{i + 1}</span>
-                      <span className="text-3xl sm:text-[34px] font-medium tracking-[-0.03em] text-[#071330] transition-colors group-hover:text-[#1f4fd1]">
+                      <span className="text-xl sm:text-2xl lg:text-[30px] font-medium tracking-[-0.03em] text-[#071330] transition-colors group-hover:text-[#1f4fd1]">
                         {l.label}
                       </span>
                     </Link>
@@ -174,7 +175,7 @@ export default function Navbar() {
                 href="/research"
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className="group relative block overflow-hidden rounded-xl bg-[#071330] min-h-[240px]"
+                className="group relative block overflow-hidden rounded-xl bg-[#071330] min-h-[150px] md:min-h-[240px]"
               >
                 <Image
                   src="/videos/factory-arm.jpg"
@@ -185,10 +186,10 @@ export default function Navbar() {
                 />
                 <div aria-hidden className="absolute inset-0 bg-[#1f4fd1] mix-blend-color opacity-60" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#050d24] via-[#050d24]/40 to-transparent" />
-                <div className="relative h-full min-h-[240px] p-5 sm:p-6 flex flex-col justify-between text-white">
+                <div className="relative h-full min-h-[150px] md:min-h-[240px] p-4 sm:p-6 flex flex-col justify-between text-white">
                   <span className="label !text-[#9cc2ff]">Latest research · {formatPaperDate(latest.date)}</span>
                   <div className="flex items-end justify-between gap-4">
-                    <p className="text-2xl sm:text-[28px] font-medium tracking-[-0.03em] leading-[1.1]">
+                    <p className="text-lg sm:text-2xl lg:text-[28px] font-medium tracking-[-0.03em] leading-[1.1]">
                       {latest.title.split(":")[0]}
                       <span className="block text-base sm:text-lg font-normal text-white/70 mt-1 tracking-normal">
                         {latest.title.split(":")[1]?.trim() ?? latest.area}
