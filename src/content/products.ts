@@ -71,7 +71,7 @@ export const pillars: Pillar[] = [
           { name: "Custom RAG Solutions", line: "Assistants that answer from an organisation's own documents and data, with sources.", status: "Delivered" },
           { name: "AI Analytical Bot", line: "Ask questions of your data in plain language and get answers, tables and charts.", status: "Delivered" },
           { name: "Medical Bot", line: "Healthcare AI assistant that helps people understand their health and supports healthcare staff, 24/7.", status: "Delivered" },
-          { name: "Vidya", line: "Multilingual NCERT learning companion for Indian students, in 11 Indian languages.", badge: "Made for India" },
+          { name: "Vidya", line: "AI tutor for Indian students — NCERT Maths & Science in 11 Indian languages, on our open Vidya-4B model.", badge: "Made for India", url: "https://vidya.dpulsai.com" },
         ],
       },
       {
@@ -146,5 +146,5 @@ export const internalProjects: Product[] = [
   { name: "OpenDot-local", line: "Private, open-source AI coworkers that browse, read PDFs and run tasks on your laptop.", status: "POC", url: "https://opendot-local.vercel.app/" },
   { name: "AutoStack", line: "Production ML platform with drift detection, SHAP explainability and adaptive pipelines.", status: "POC", url: "https://autostack-ai.vercel.app/" },
   { name: "Demand AI", line: "Explainable demand forecasting across products and stores, from your sales data.", status: "POC", url: "https://demand-ai.vercel.app/" },
-  { name: "Vidya", line: "Multilingual NCERT learning companion in 11 Indian languages.", status: "POC", url: "https://vidya-edu.vercel.app/", badge: "Made for India" },
+  { name: "Vidya", line: "Multilingual NCERT learning companion in 11 Indian languages.", status: "POC", url: "https://vidya.dpulsai.com", badge: "Made for India" },
 ];

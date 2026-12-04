@@ -72,7 +72,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Built for India */}
+        {/* Product spotlight: Vidya (links to vidya.dpulsai.com, which links back here) */}
         <section className="pb-24 sm:pb-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div
@@ -83,20 +83,28 @@ export default function Home() {
               <div className="relative z-10 grid gap-10 md:grid-cols-[1.4fr_1fr] items-end">
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs text-white/80">
-                    🇮🇳 Built for India
+                    🇮🇳 A DPULSE AI product · Built for India
                   </span>
                   <h2 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.035em] leading-[1.03]">
-                    AI that speaks <span className="font-accent italic font-normal text-[#9cc2ff]">{siteConfig.languages} Indian</span> languages.
+                    Vidya: AI tutor for Indian students, <span className="font-accent italic font-normal text-[#9cc2ff]">in their own language.</span>
                   </h2>
                   <p className="mt-5 text-white/65 max-w-lg text-lg">
-                    From government chatbots to learning companions, our AI works in the language people actually use —
-                    from Marathi and Hindi to the rest of India.
+                    Step-by-step NCERT Maths and Science answers in {siteConfig.languages} Indian languages — powered by our own
+                    open model, Vidya-4B.
                   </p>
                 </div>
-                <div className="md:justify-self-end">
-                  <Link href="/contact" className="btn btn-light">
-                    Talk to us <ArrowUpRight className="w-4 h-4" />
-                  </Link>
+                <div className="md:justify-self-end flex flex-col sm:flex-row md:flex-col gap-3">
+                  <a href="https://vidya.dpulsai.com" target="_blank" rel="noopener" className="btn btn-light">
+                    Try Vidya <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://huggingface.co/vedantjadhav701/Vidya-4B-v1"
+                    target="_blank"
+                    rel="noopener"
+                    className="btn btn-glass"
+                  >
+                    Vidya-4B on Hugging Face <ArrowUpRight className="w-4 h-4" />
+                  </a>
                 </div>
               </div>
             </div>

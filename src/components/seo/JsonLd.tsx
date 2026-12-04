@@ -48,6 +48,17 @@ export const organizationJsonLd = {
       ],
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://vidya.dpulsai.com/#app",
+      name: "Vidya",
+      url: "https://vidya.dpulsai.com",
+      description: "AI tutor for Indian students: step-by-step NCERT Maths and Science answers in 11 Indian languages.",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web",
+      publisher: { "@id": ORG_ID },
+      sameAs: ["https://huggingface.co/vedantjadhav701/Vidya-4B-v1"],
+    },
+    {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
       url: siteConfig.url,
